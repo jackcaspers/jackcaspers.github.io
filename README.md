@@ -1,2 +1,60 @@
 # jackcaspers.github.io
-Personal Blog
+
+Personal website and blog of John Caspers, built with **React**, **TypeScript** and **Vite**, and hosted on GitHub Pages.
+
+See [`PLAN.md`](PLAN.md) for goals, design decisions and the roadmap.
+
+## Running locally
+
+Node isn't needed on the machine: `scripts/node.sh` runs any Node/npm command inside a Docker container (`node:26-slim`) and publishes ports on `127.0.0.1` only.
+
+```bash
+./scripts/node.sh npm install                         # first time / after dependency changes
+./scripts/node.sh npm run dev -- --host 0.0.0.0       # dev server  → http://localhost:5173
+./scripts/node.sh npm run build                       # production build → dist/
+./scripts/node.sh npm run preview -- --host 0.0.0.0   # serve dist/ → http://localhost:4173
+./scripts/node.sh npm run lint                        # oxlint
+```
+
+(`--host 0.0.0.0` makes the server listen inside the container; Docker still only exposes it on localhost.)
+
+## Project layout
+
+```
+src/
+  main.tsx, router.tsx     app entry and routes
+  components/              Layout (header/footer), ProjectCard, PostList, Tags, Icons
+  pages/                   Home, About, Experience, Projects, Blog, Post, NotFound
+  data/                    site.ts (name, links), experience.ts, projects.ts
+  content/posts/           blog posts in Markdown
+  lib/posts.ts             loads and parses posts
+  styles/global.css        all styles (light + dark via prefers-color-scheme)
+public/                    favicon, static files copied as-is
+```
+
+## Writing a blog post
+
+Add a Markdown file to `src/content/posts/` named `YYYY-MM-DD-slug.md`:
+
+```markdown
+---
+title: My post title
+summary: One-sentence summary shown in the post list.
+tags: [go, kafka]
+draft: true
+---
+
+Post body in Markdown (GitHub-flavored: tables, task lists, code blocks).
+```
+
+The URL is `/blog/slug`. Posts with `draft: true` appear only in the dev server (marked "draft") and are left out of production builds. Remove the line to publish.
+
+## Editing content
+
+- Name, headline and social links: `src/data/site.ts`
+- Jobs, education and skills: `src/data/experience.ts`
+- Projects (and which ones are featured on the home page): `src/data/projects.ts`
+
+## Deployment
+
+Not set up yet. The plan is a GitHub Actions workflow that runs `npm run build` and publishes `dist/` to GitHub Pages. `vite.config.ts` copies `index.html` to `404.html` so deep links like `/blog/slug` work on Pages.
