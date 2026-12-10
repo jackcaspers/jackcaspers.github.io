@@ -16,19 +16,18 @@ The site also gives my public GitHub steady, genuine activity: every change and 
 
 - Repo: `jackcaspers/jackcaspers.github.io`, 3 commits from 2023-01-31.
 - Contents: `README.md` plus an `index.html` that only says `"Hello World"`.
-- GitHub Pages is **already on**. It publishes from `main` / root using the classic build, which runs Jekyll automatically. Live at https://jackcaspers.github.io/.
+- Update 2026-12-10: the repo was made **private** while the site is being built. On a free GitHub plan, Pages doesn't serve private repos, so the old page is offline until the repo is public again.
 
-## Tech choice: Jekyll (GitHub Pages native)
+## Tech choice: React (updated 2026-12-10)
 
-| Option | Pros | Cons |
-|---|---|---|
-| **Jekyll** ✅ | GitHub Pages builds it on push, so no CI setup. Blog support is built in (`_posts/`, RSS, tags). Markdown posts. | Ruby, which isn't installed locally (preview with Docker instead). |
-| Hugo | Very fast; written in Go | Needs a GitHub Actions workflow. My `gh` login lacks the `workflow` scope (fix with `gh auth refresh -s workflow`). |
-| Astro / Next.js | Modern, component-based | Needs Node (not installed) plus an Actions workflow. Overkill for now. |
+The site is a **React + TypeScript** single-page app built with **Vite**. (The first draft of this plan chose Jekyll; switched to React by preference.)
 
-**Decision:** Jekyll with a small **custom** layout instead of an off-the-shelf theme. It stays lightweight, looks like mine rather than a theme, and shows I can write HTML and CSS. Plugins are limited to ones GitHub Pages supports: `jekyll-feed`, `jekyll-seo-tag`, `jekyll-sitemap`.
-
-**Local preview:** run Jekyll in a Docker container, bound to `127.0.0.1:4000` only, so nothing needs installing on the desktop.
+- **Routing:** React Router. `vite.config.ts` copies `index.html` to `404.html` at build time, so deep links (`/blog/slug`) work on GitHub Pages.
+- **Blog:** Markdown files in `src/content/posts/`, loaded at build time with `import.meta.glob` and rendered with `react-markdown` + `remark-gfm`. Front matter supports `title`, `summary`, `tags` and `draft`; drafts appear only in the dev server.
+- **Styling:** one plain CSS file with custom properties (light/dark through `prefers-color-scheme`). No UI framework.
+- **Local dev:** Node isn't installed on the desktop. `scripts/node.sh` runs npm inside Docker (`node:26-slim`) with ports bound to `127.0.0.1` only.
+- **Deploy:** a GitHub Actions workflow (build → `actions/deploy-pages`). This needs the `gh` login to have the `workflow` scope (`gh auth refresh -h github.com -s workflow`), and the repo must be public (or the account on GitHub Pro).
+- **Known trade-off:** a client-rendered SPA has weaker SEO and link previews than static HTML. That's fine for a portfolio; if it matters later, add build-time prerendering of each route (Phase 4).
 
 ## Site structure
 
@@ -39,32 +38,31 @@ The site also gives my public GitHub steady, genuine activity: every change and 
 /projects/        Project cards (problem → what I built → stack → links)
 /blog/            Post list, newest first, with tags
 /blog/<slug>/     Individual posts
-/feed.xml         RSS feed (jekyll-feed)
-404.html          Friendly not-found page
+/feed.xml         RSS feed (generated at build time, Phase 2)
+*                 Friendly not-found page
 ```
 
-### Repo layout (Jekyll)
+### Repo layout
 
 ```
-_config.yml        site title, author, URLs, plugins
-_layouts/          default.html, home.html, page.html, post.html
-_includes/         head.html, nav.html, footer.html, project-card.html
-_posts/            YYYY-MM-DD-title.md  (blog posts)
-_data/projects.yml project list (one place to edit)
-assets/css/        main.scss
-assets/img/        headshot, project screenshots, social preview image
-assets/resume.pdf
-about.md, experience.md, projects.md, blog/index.html, 404.html
-Gemfile            github-pages gem (matches the production build)
+src/main.tsx, src/router.tsx   app entry and routes
+src/components/                Layout, ProjectCard, PostList, Tags, Icons
+src/pages/                     Home, About, Experience, Projects, Blog, Post, NotFound
+src/data/                      site.ts, experience.ts, projects.ts (content lives here)
+src/content/posts/             YYYY-MM-DD-slug.md blog posts
+src/lib/posts.ts               post loading + front matter parsing
+src/styles/global.css          all styles
+public/                        favicon, resume PDF, social image
+scripts/node.sh                run npm inside Docker
 ```
 
 ## Design
 
 - Minimal and typographic: one column, readable width (~70ch), system font stack.
 - Light and dark mode through `prefers-color-scheme`.
-- Mobile-first and responsive. No JavaScript frameworks; little or no JS at all.
+- Mobile-first and responsive. React for structure, but no UI component library or CSS framework.
 - Accessibility: semantic HTML, alt text, good contrast, keyboard-navigable.
-- Targets: Lighthouse 95+ in every category, page weight under 200 KB.
+- Targets: Lighthouse 95+ in every category, page weight under 200 KB gzipped (currently ~160 KB).
 
 ## Content
 
@@ -83,38 +81,42 @@ Drawn from my current resume (Drive: "John Caspers Resume Template").
 
 ## Roadmap
 
-### Phase 0: Setup
-- [ ] Work on a branch (`site-v1`); keep `main` as the live site until v1 is ready
-- [ ] Jekyll scaffold: `_config.yml`, `Gemfile`, layouts, includes, base CSS
-- [ ] Docker-based local preview script (`./serve.sh`)
-- [ ] `.gitignore` (`_site/`, `.jekyll-cache/`, `Gemfile.lock` as needed)
-- [ ] Rewrite `README.md` to describe the site and how to run it locally
+### Phase 0: Setup ✅ (PR #2)
+- [x] Vite + React + TypeScript scaffold, React Router, oxlint
+- [x] Docker-based dev/build script (`scripts/node.sh`)
+- [x] Layout, design system (CSS tokens, light/dark), all page shells
+- [x] Markdown blog pipeline with drafts
+- [x] Rewrite `README.md`
 
 ### Phase 1: MVP launch
-- [ ] Home page: name, headline, short intro, links (GitHub, LinkedIn)
-- [ ] About page
-- [ ] Experience page plus the public resume PDF
-- [ ] Projects page, starting with 1–3 entries (even small ones; see Phase 3)
-- [ ] SEO and social: `jekyll-seo-tag`, Open Graph image, favicon, `sitemap.xml`
-- [ ] 404 page
+- [x] Home page: name, headline, short intro, links (GitHub, LinkedIn) (draft copy, PR #2)
+- [x] About page (draft copy, PR #2)
+- [x] Experience page (PR #2)
+- [ ] Review and approve all page copy
+- [ ] Public resume PDF (no phone/email) linked from Experience
+- [x] Projects page, starting with 2 entries (PR #2)
+- [ ] SEO and social: per-page meta, Open Graph image, `sitemap.xml`, `robots.txt` (favicon done)
+- [x] 404 page (PR #2)
+- [ ] GitHub Actions deploy workflow (needs `workflow` token scope)
 - [ ] Check on a phone and in dark mode; run Lighthouse
-- [ ] Merge to `main` → live
+- [ ] Make the repo public, set Pages source to **GitHub Actions** → live
 - [ ] Add the site URL to my GitHub profile, LinkedIn and resume
 
 ### Phase 2: Blog
-- [ ] `_posts/` setup, blog index with dates and reading time, tag pages or filtering
-- [ ] Post layout: title, date, tags, prev/next links
-- [ ] RSS feed (`jekyll-feed`), linked in the footer
-- [ ] Code syntax highlighting (Rouge, built in) styled for light and dark
-- [ ] Post template / checklist (`_drafts/` for work in progress)
+- [x] Markdown posts, blog index with dates, post page with reading time and tags (PR #2)
+- [x] Drafts (`draft: true`) shown only in dev (PR #2)
+- [ ] Tag filtering, prev/next links
+- [ ] RSS feed generated at build time, linked in the footer
+- [ ] Code syntax highlighting (e.g. Shiki or highlight.js), styled for light and dark
+- [ ] Finish and publish the first post (draft in PR #2)
 - [ ] **First 3 post ideas** (short, 500–1,000 words):
-  1. "Rebuilding my personal site with Jekyll and GitHub Pages": meta, easy, ships with the launch
+  1. "Rebuilding my personal site with React": meta, easy, ships with the launch (draft written)
   2. Setting up a Linux dev workstation (Kubuntu, Tailscale, backups, NVIDIA sleep fix): real problems I solved
   3. A Go or Kafka topic from experience, e.g. designing a multi-stage pipeline (keep it general)
 - [ ] Later ideas: interview-prep learnings, agentic AI patterns (general, not employer-specific), small Go tips
 
 ### Phase 3: Projects showcase
-- [ ] `_data/projects.yml` drives the project cards (title, summary, stack, repo, demo, screenshot)
+- [x] `src/data/projects.ts` drives the project cards (title, summary, stack, repo, demo); add screenshots later
 - [ ] Review private repos (`horse-show-scheduler`, `portfolio-site`, `test-map-explorer-vibe`). Scan for secrets, polish, write READMEs, make the best ones public.
 - [ ] Build 1–2 new showcase projects that match my resume (e.g. a small Go service with a geospatial angle)
 - [ ] Each project gets a README with a screenshot, how to run it, and what I learned
@@ -123,7 +125,7 @@ Drawn from my current resume (Drive: "John Caspers Resume Template").
 - [ ] Custom domain (e.g. `johncaspers.dev`), with HTTPS enforced in Pages settings
 - [ ] Privacy-friendly analytics (e.g. GoatCounter), or none
 - [ ] Profile README (`jackcaspers/jackcaspers`) linking to the site and latest posts
-- [ ] Optional: move to a GitHub Actions build (Hugo, or Jekyll with any plugins), which requires the `workflow` token scope
+- [ ] Optional: prerender each route to static HTML at build time for better SEO and link previews
 
 ### Ongoing habits
 - Small, frequent commits with clear messages; no batch dumps
