@@ -2,7 +2,7 @@
 
 Personal website and blog of John Caspers, built with **React**, **TypeScript** and **Vite**, and hosted on GitHub Pages.
 
-See [`PLAN.md`](PLAN.md) for goals, design decisions and the roadmap.
+See [`PLAN.md`](PLAN.md) for goals, design decisions and the roadmap, and [`TODO.md`](TODO.md) for what to work on next.
 
 ## Running locally
 
