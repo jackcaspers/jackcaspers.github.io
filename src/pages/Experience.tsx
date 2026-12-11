@@ -1,10 +1,14 @@
+import { PageMeta } from '../components/PageMeta'
 import { education, jobs } from '../data/experience'
-import { pageTitle } from '../data/site'
 
 export function Experience() {
   return (
     <>
-      <title>{pageTitle('Experience')}</title>
+      <PageMeta
+        title="Experience"
+        description="John Caspers’s experience: senior software engineer at Shipt (a Target subsidiary), earlier roles in fintech and agency web development, and a B.S. and M.S. from the University of Minnesota."
+        path="/experience"
+      />
       <h1>Experience</h1>
 
       <ol className="timeline">

@@ -1,11 +1,15 @@
 import { Link } from 'react-router'
+import { PageMeta } from '../components/PageMeta'
 import { skills } from '../data/experience'
-import { pageTitle } from '../data/site'
 
 export function About() {
   return (
     <article className="prose">
-      <title>{pageTitle('About')}</title>
+      <PageMeta
+        title="About"
+        description="About John Caspers, a software engineer in Minneapolis who builds Go services, event pipelines, geospatial tools and multi-agent AI."
+        path="/about"
+      />
       <h1>About</h1>
       <p>
         I’m a software engineer in Minneapolis with about seven years of experience building

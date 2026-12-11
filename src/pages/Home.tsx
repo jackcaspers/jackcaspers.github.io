@@ -1,9 +1,10 @@
 import { Link } from 'react-router'
 import { SocialLinks } from '../components/Layout'
+import { PageMeta } from '../components/PageMeta'
 import { PostList } from '../components/PostList'
 import { ProjectCard } from '../components/ProjectCard'
 import { projects } from '../data/projects'
-import { pageTitle, site } from '../data/site'
+import { site } from '../data/site'
 import { posts } from '../lib/posts'
 
 export function Home() {
@@ -12,7 +13,7 @@ export function Home() {
 
   return (
     <>
-      <title>{pageTitle()}</title>
+      <PageMeta description={site.description} path="/" />
 
       <section className="hero">
         <p className="eyebrow mono">

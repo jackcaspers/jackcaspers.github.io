@@ -1,10 +1,10 @@
 import { Link } from 'react-router'
-import { pageTitle } from '../data/site'
+import { PageMeta } from '../components/PageMeta'
 
 export function NotFound() {
   return (
     <section className="not-found">
-      <title>{pageTitle('Page not found')}</title>
+      <PageMeta title="Page not found" description="That page doesn’t exist, or it has moved." />
       <meta name="robots" content="noindex" />
       <p className="eyebrow mono">404</p>
       <h1>Page not found</h1>
