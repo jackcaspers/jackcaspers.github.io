@@ -16,7 +16,7 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 2. 🙋 **Review and approve all page copy** (Home, About, Experience, Projects) and the draft first post.
 3. 🙋 **Public resume PDF** (no phone number or email) in `public/`, linked from Experience. Needs a public version exported from the Drive resume.
 4. 🙋 **GitHub Actions deploy workflow** (build → `actions/deploy-pages`). Needs the `workflow` token scope first: run `gh auth refresh -h github.com -s workflow`. Have it run `npm run lint` and `npm test` before building, so PRs get CI too.
-5. **Code syntax highlighting** on posts, styled for light and dark. Compare Shiki (build-time, no client JS) with highlight.js / `rehype-highlight` (client-side, in the lazy post chunk) on size, maintenance and licence before adding either.
+5. **Prerender each route to static HTML** at build time, so `/about` etc. return real HTML with their own meta tags. Today GitHub Pages serves deep links from `404.html` with an HTTP 404 status, so search engines may index only `/`, and every shared link previews as the home card. No new dependency needed: Vite's SSR build plus `react-dom/server` and a memory router already render every page (checked 2026-12-11).
 
 ## Then: launch (Phase 1)
 
@@ -41,7 +41,6 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - Custom domain (e.g. `johncaspers.dev`) with HTTPS enforced.
 - Privacy-friendly analytics (GoatCounter) or none.
 - Profile README (`jackcaspers/jackcaspers`) linking to the site and latest posts.
-- Prerender each route to static HTML for better SEO and link previews. **Matters more than it looks:** GitHub Pages serves deep links like `/about` from `404.html` with an HTTP 404 status, so search engines may not index any page but `/`, and every shared link previews as the home card. Consider doing this before launch.
 
 ### Housekeeping
 - Delete the merged `plan/site-roadmap` branch on GitHub.
@@ -59,3 +58,4 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - 2026-12-11: RSS feed (`/feed.xml`) built from published posts, linked in the footer and `<head>`; dev server serves the generated files too (PR #5).
 - 2026-12-11: Blog tag filtering (`/blog?tag=go`), linked post tags, and older/newer links on posts (PR #6).
 - 2026-12-11: Lazy-load the post page so the Markdown renderer isn't in the main bundle: 156 → 108.5 KB gzipped (PR #7).
+- 2026-12-11: Syntax highlighting for fenced code blocks (lowlight + 12 highlight.js grammars, site-palette colours for light and dark) (PR #8).

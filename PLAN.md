@@ -64,7 +64,7 @@ tests/                         unit tests (node --test, no extra dependencies)
 - Light and dark mode through `prefers-color-scheme`.
 - Mobile-first and responsive. React for structure, but no UI component library or CSS framework.
 - Accessibility: semantic HTML, alt text, good contrast, keyboard-navigable.
-- Targets: Lighthouse 95+ in every category, page weight under 200 KB gzipped (currently ~111 KB for most pages; post pages load a further ~50 KB).
+- Targets: Lighthouse 95+ in every category, page weight under 200 KB gzipped (currently ~111 KB for most pages; post pages load a further ~72 KB).
 
 ## Content
 
@@ -109,7 +109,7 @@ Drawn from my current resume (Drive: "John Caspers Resume Template").
 - [x] Drafts (`draft: true`) shown only in dev (PR #2)
 - [x] Tag filtering, prev/next links (PR #6)
 - [x] RSS feed generated at build time, linked in the footer (PR #5)
-- [ ] Code syntax highlighting (e.g. Shiki or highlight.js), styled for light and dark
+- [x] Code syntax highlighting (lowlight / highlight.js grammars), styled for light and dark (PR #8)
 - [ ] Finish and publish the first post (draft in PR #2)
 - [ ] **First 3 post ideas** (short, 500–1,000 words):
   1. "Rebuilding my personal site with React": meta, easy, ships with the launch (draft written)

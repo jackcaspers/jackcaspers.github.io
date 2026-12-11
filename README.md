@@ -33,6 +33,7 @@ src/
   lib/seo.ts               sitemap.xml / robots.txt builders
   lib/feed.ts              RSS feed builder (/feed.xml)
   lib/postNav.ts           tag counts, tag filtering, older/newer posts
+  lib/highlight.ts         syntax highlighting for code blocks (pick languages here)
   components/PageMeta.tsx  per-page title, description, canonical and Open Graph tags
   styles/global.css        all styles (light + dark via prefers-color-scheme)
 public/                    favicon, og-image.png, static files copied as-is
@@ -54,6 +55,8 @@ draft: true
 
 Post body in Markdown (GitHub-flavored: tables, task lists, code blocks).
 ```
+
+Fenced code blocks are highlighted when they name a language (` ```go `). Only the languages registered in `src/lib/highlight.ts` are bundled (bash, css, diff, dockerfile, go, javascript, json, python, sql, typescript, xml/html, yaml); add a grammar there if a post needs another.
 
 The URL is `/blog/slug`. Posts with `draft: true` appear only in the dev server (marked "draft") and are left out of production builds. Remove the line to publish.
 

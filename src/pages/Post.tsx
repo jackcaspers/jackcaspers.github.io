@@ -1,12 +1,16 @@
-import Markdown from 'react-markdown'
+import Markdown, { type Options } from 'react-markdown'
 import { Link, useParams } from 'react-router'
 import remarkGfm from 'remark-gfm'
 import { PageMeta } from '../components/PageMeta'
 import { Tags } from '../components/Tags'
 import { site } from '../data/site'
+import { rehypeHighlightCode } from '../lib/highlight'
 import { adjacentPosts } from '../lib/postNav'
 import { formatDate, getPost, posts } from '../lib/posts'
 import { NotFound } from './NotFound'
+
+// Highlight fenced code blocks that name a language (```go).
+const REHYPE_PLUGINS: Options['rehypePlugins'] = [rehypeHighlightCode]
 
 export function Post() {
   const { slug = '' } = useParams()
@@ -29,7 +33,9 @@ export function Post() {
         <h1>{post.title}</h1>
         <Tags tags={post.tags} linked />
       </header>
-      <Markdown remarkPlugins={[remarkGfm]}>{post.body}</Markdown>
+      <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={REHYPE_PLUGINS}>
+        {post.body}
+      </Markdown>
       {(newer || older) && (
         <nav aria-label="More posts" className="post-nav">
           {older && (
