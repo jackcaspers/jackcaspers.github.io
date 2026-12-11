@@ -12,11 +12,9 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 
 ## Next up
 
-1. 🙋 **Fix the Kafka project link.** `src/data/projects.ts` links to `github.com/jackcaspers/kafka-5709`, but no repo with that name exists on this account (checked 2026-12-10). Find where it lives (another account?) and either update the link, bring the repo over, or drop the card.
-2. 🙋 **Review and approve all page copy** (Home, About, Experience, Projects) and the draft first post.
-3. 🙋 **Public resume PDF** (no phone number or email) in `public/`, linked from Experience. Needs a public version exported from the Drive resume.
-4. **Screenshot tooling for visual checks.** Nightly sessions have no working browser, so nothing has been checked by eye. Add a script that runs a headless browser in Docker (e.g. the official Playwright image, pinned) against `npm run preview` and saves light- and dark-mode screenshots of chosen routes at phone (390 px) and desktop (1280 px) widths. From then on, every PR that changes how a page looks gets screenshots in a `screenshots` branch, linked from the PR and the questions issue (requested by Jack 2026-12-11).
-5. **Hydrate prerendered pages** (`hydrateRoot`) instead of re-rendering over them, for a faster first interaction. Needs the lazy post route loaded before hydrating, and the footer year to match the build (or be rendered client-side only).
+1. **Screenshot tooling for visual checks.** Nightly sessions have no working browser, so nothing has been checked by eye. Add a script that runs a headless browser in Docker (e.g. the official Playwright image, pinned) against `npm run preview` and saves light- and dark-mode screenshots of chosen routes at phone (390 px) and desktop (1280 px) widths. From then on, every PR that changes how a page looks gets screenshots in a `screenshots` branch, linked from the PR and the questions issue (requested by Jack 2026-12-11).
+2. **Public resume PDF** (no phone number or email) in `public/`, linked from Experience. Export the Google Doc "John Caspers Resume (public)" to PDF and check it has no email or phone before merging (answered 2026-12-11).
+3. **Blog post 2 (draft): setting up a Linux dev workstation.** Write it `draft: true` from the desktop setup notes in `~/sysadmin/hosts/desktop/` (install, NVIDIA/Wayland, mise/uv/bun/Rust, Tailscale + keys-only SSH, UFW/Docker ports, backups, nightly Claude automation). Leave out anything personal or identifying: names, emails, IPs, tailnet name, serials, UUIDs, personal paths, family, finances, documents (approved 2026-12-11).
 
 ## Then: launch (Phase 1)
 
@@ -28,22 +26,19 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 
 ### Blog (Phase 2)
 - Publish the first post, "Rebuilding my personal site with React" (draft written).
-- Post 2: setting up a Linux dev workstation (Kubuntu, Tailscale, backups, NVIDIA sleep fix).
 - Post 3: a general Go or Kafka topic, e.g. designing a multi-stage pipeline.
 
 ### Projects (Phase 3)
-- 🙋 Find the older repos named in `PLAN.md` (`horse-show-scheduler`, `portfolio-site`, `test-map-explorer-vibe`); like `kafka-5709`, they aren't on this account. Then scan for secrets, polish, write READMEs and make the best ones public.
-- Build 1–2 new showcase projects that match the resume (e.g. a small Go service with a geospatial angle).
 - Add Shared Table as a project card once it's far enough along to show.
 - Screenshots on project cards.
+
+### Performance
+- **Hydrate prerendered pages** (`hydrateRoot`) instead of re-rendering over them, for a faster first interaction. Needs the lazy post route loaded before hydrating, and the footer year to match the build (or be rendered client-side only). Revisit once screenshot tooling exists so it can be checked (moved here 2026-12-11).
 
 ### Polish (Phase 4)
 - Custom domain (e.g. `johncaspers.dev`) with HTTPS enforced.
 - Privacy-friendly analytics (GoatCounter) or none.
 - Profile README (`jackcaspers/jackcaspers`) linking to the site and latest posts.
-
-### Housekeeping
-- Delete the merged `plan/site-roadmap` branch on GitHub.
 
 ## Recurring
 
@@ -62,3 +57,5 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - 2026-12-11: Prerender every route to static HTML with per-page head tags; `404.html` is now the real not-found page (PR #9).
 - 2026-12-11: Dependabot config: weekly grouped update PRs for npm and GitHub Actions (PR #11).
 - 2026-12-11: CI workflow: lint, tests and build on every PR and push to `main`; Pages deploy job from `main`, skipped while the repo is private (PR #14).
+- 2026-12-11: Page copy approved by Jack as is.
+- 2026-12-11: Removed the Kafka project card (repo no longer exists) and dropped the plans for the deleted old repos and the geospatial showcase project (PR #15).
