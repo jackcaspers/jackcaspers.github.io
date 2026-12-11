@@ -27,7 +27,7 @@ The site is a **React + TypeScript** single-page app built with **Vite**. (The f
 - **Styling:** one plain CSS file with custom properties (light/dark through `prefers-color-scheme`). No UI framework.
 - **Local dev:** Node isn't installed on the desktop. `scripts/node.sh` runs npm inside Docker (`node:26-slim`) with ports bound to `127.0.0.1` only.
 - **Deploy:** a GitHub Actions workflow (build → `actions/deploy-pages`). This needs the `gh` login to have the `workflow` scope (`gh auth refresh -h github.com -s workflow`), and the repo must be public (or the account on GitHub Pro).
-- **Prerendering (PR #9):** the build renders every route to static HTML (`about.html`, `blog/<slug>.html`, …) with its own title, description, canonical and Open Graph tags, so search engines and link previews see real pages and GitHub Pages answers deep links with 200. The browser then hydrates that HTML (PR #NN) and takes over navigation.
+- **Prerendering (PR #9):** the build renders every route to static HTML (`about.html`, `blog/<slug>.html`, …) with its own title, description, canonical and Open Graph tags, so search engines and link previews see real pages and GitHub Pages answers deep links with 200. The browser then hydrates that HTML (PR #21) and takes over navigation.
 
 ## Site structure
 

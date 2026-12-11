@@ -11,12 +11,19 @@ if (shouldHydrate(container.dataset.prerendered, window.location)) {
   // The prerendered HTML already contains lazy routes (the post page), so load
   // their code first; otherwise the first client render would be empty and
   // wouldn't match the HTML.
-  void loadLazyRoutes(routes).then(() =>
-    hydrateRoot(container, app(), {
-      // Make hydration mismatches visible (the screenshot smoke test fails on
-      // console errors) instead of being silently patched over.
-      onRecoverableError: (error) => console.error('Hydration error:', error),
-    }),
+  loadLazyRoutes(routes).then(
+    () =>
+      hydrateRoot(container, app(), {
+        // Make hydration mismatches visible (the screenshot smoke test fails on
+        // console errors) instead of being silently patched over.
+        onRecoverableError: (error) => console.error('Hydration error:', error),
+      }),
+    (error) => {
+      // A route's code failed to load (e.g. a flaky network). Fall back to a
+      // normal render, which lets the router retry or show its error page.
+      console.error('Could not load the route before hydrating:', error)
+      createRoot(container).render(app())
+    },
   )
 } else {
   createRoot(container).render(app())
