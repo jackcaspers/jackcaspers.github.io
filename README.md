@@ -83,6 +83,7 @@ The URL is `/blog/slug`. Posts with `draft: true` appear only in the dev server 
 - Each page's description: the `<PageMeta>` at the top of the page component
 - Link-preview image: edit and run `python3 scripts/og-image.py` (needs Pillow), then commit `public/og-image.png`
 - Jobs, education and skills: `src/data/experience.ts`
+- Resume PDF: export the Google Doc "John Caspers Resume (public)" as PDF over `public/john-caspers-resume.pdf` (no email or phone; a test checks for mailto/tel links)
 - Projects (and which ones are featured on the home page): `src/data/projects.ts`
 
 ## SEO

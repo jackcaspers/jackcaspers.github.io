@@ -12,8 +12,7 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 
 ## Next up
 
-1. **Public resume PDF** (no phone number or email) in `public/`, linked from Experience. Export the Google Doc "John Caspers Resume (public)" to PDF and check it has no email or phone before merging (answered 2026-12-11).
-2. **Blog post 2 (draft): setting up a Linux dev workstation.** Write it `draft: true` from the desktop setup notes in `~/sysadmin/hosts/desktop/` (install, NVIDIA/Wayland, mise/uv/bun/Rust, Tailscale + keys-only SSH, UFW/Docker ports, backups, nightly Claude automation). Leave out anything personal or identifying: names, emails, IPs, tailnet name, serials, UUIDs, personal paths, family, finances, documents (approved 2026-12-11).
+1. **Blog post 2 (draft): setting up a Linux dev workstation.** Write it `draft: true` from the desktop setup notes in `~/sysadmin/hosts/desktop/` (install, NVIDIA/Wayland, mise/uv/bun/Rust, Tailscale + keys-only SSH, UFW/Docker ports, backups, nightly Claude automation). Leave out anything personal or identifying: names, emails, IPs, tailnet name, serials, UUIDs, personal paths, family, finances, documents (approved 2026-12-11).
 
 ## Then: launch (Phase 1)
 
@@ -33,6 +32,9 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 
 ### Performance
 - **Hydrate prerendered pages** (`hydrateRoot`) instead of re-rendering over them, for a faster first interaction. Needs the lazy post route loaded before hydrating, and the footer year to match the build (or be rendered client-side only). Revisit once screenshot tooling exists so it can be checked (moved here 2026-12-11).
+
+### Content
+- Update the public resume PDF whenever the Drive resume changes: export "John Caspers Resume (public)" over `public/john-caspers-resume.pdf` (tests check it has no mailto/tel links).
 
 ### Polish (Phase 4)
 - Custom domain (e.g. `johncaspers.dev`) with HTTPS enforced.
@@ -59,3 +61,4 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - 2026-12-11: Page copy approved by Jack as is.
 - 2026-12-11: Removed the Kafka project card (repo no longer exists) and dropped the plans for the deleted old repos and the geospatial showcase project (PR #15).
 - 2026-12-11: Screenshot tooling: `scripts/screenshots.sh` (Playwright image in Docker, no network) saves light/dark, phone/desktop PNGs and fails on page errors (PR #16).
+- 2026-12-11: Public resume PDF (no email or phone) at `/john-caspers-resume.pdf`, linked from Experience (PR #NN).

@@ -8,6 +8,9 @@ export const site = {
   url: 'https://jackcaspers.github.io',
   description:
     'John Caspers is a senior software engineer in Minneapolis building Go services, Kafka pipelines, geospatial systems and agentic AI.',
+  // Public resume (no email or phone), exported from the Google Doc
+  // "John Caspers Resume (public)". Replace the file in public/ to update it.
+  resumePdf: '/john-caspers-resume.pdf',
   links: {
     github: 'https://github.com/jackcaspers',
     linkedin: 'https://www.linkedin.com/in/john-a-caspers/',
