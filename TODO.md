@@ -12,11 +12,13 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 
 ## Next up
 
-1. **Blog post 2 (draft): setting up a Linux dev workstation.** Write it `draft: true` from the desktop setup notes in `~/sysadmin/hosts/desktop/` (install, NVIDIA/Wayland, mise/uv/bun/Rust, Tailscale + keys-only SSH, UFW/Docker ports, backups, nightly Claude automation). Leave out anything personal or identifying: names, emails, IPs, tailnet name, serials, UUIDs, personal paths, family, finances, documents (approved 2026-12-11).
+1. **Phone, dark-mode and Lighthouse check** before launch: review the screenshots of every page, run Lighthouse (in Docker, against `vite preview`) and fix anything under 95 in any category.
+2. **Run the screenshot smoke test in CI**: every page must load with no JavaScript errors or failed requests (`scripts/screenshots.mjs` already fails on them).
+3. **Hydrate prerendered pages** (`hydrateRoot`) instead of re-rendering over them. Needs the lazy post route loaded before hydrating, and the footer year to match the build (or be rendered client-side only). Now checkable with the screenshot tooling.
+4. 🙋 **Draft post 3**: a general Go or Kafka topic (e.g. designing a multi-stage pipeline). Needs a topic pick.
 
 ## Then: launch (Phase 1)
 
-- Check on a phone and in dark mode; run Lighthouse (target 95+ in every category).
 - 🙋 Make the repo public and set the Pages source to **GitHub Actions** → site goes live. The CI workflow's deploy job is ready and runs on the next push to `main` once the repo is public.
 - 🙋 Add the site URL to the GitHub profile, LinkedIn and resume.
 
@@ -24,14 +26,11 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 
 ### Blog (Phase 2)
 - Publish the first post, "Rebuilding my personal site with React" (draft written).
-- Post 3: a general Go or Kafka topic, e.g. designing a multi-stage pipeline.
+- 🙋 Review and publish post 2, "Turning an old desktop into a Linux dev workstation" (draft written, PR #NN).
 
 ### Projects (Phase 3)
 - Add Shared Table as a project card once it's far enough along to show.
 - Screenshots on project cards.
-
-### Performance
-- **Hydrate prerendered pages** (`hydrateRoot`) instead of re-rendering over them, for a faster first interaction. Needs the lazy post route loaded before hydrating, and the footer year to match the build (or be rendered client-side only). Revisit once screenshot tooling exists so it can be checked (moved here 2026-12-11).
 
 ### Content
 - Update the public resume PDF whenever the Drive resume changes: export "John Caspers Resume (public)" over `public/john-caspers-resume.pdf` (tests check it has no mailto/tel links).
@@ -62,3 +61,4 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - 2026-12-11: Removed the Kafka project card (repo no longer exists) and dropped the plans for the deleted old repos and the geospatial showcase project (PR #15).
 - 2026-12-11: Screenshot tooling: `scripts/screenshots.sh` (Playwright image in Docker, no network) saves light/dark, phone/desktop PNGs and fails on page errors (PR #16).
 - 2026-12-11: Public resume PDF (no email or phone) at `/john-caspers-resume.pdf`, linked from Experience (PR #17).
+- 2026-12-11: Draft of blog post 2, "Turning an old desktop into a Linux dev workstation" (`draft: true`) (PR #NN).
