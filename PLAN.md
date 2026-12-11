@@ -94,9 +94,9 @@ Drawn from my current resume (Drive: "John Caspers Resume Template").
 - [x] Home page: name, headline, short intro, links (GitHub, LinkedIn) (draft copy, PR #2)
 - [x] About page (draft copy, PR #2)
 - [x] Experience page (PR #2)
-- [ ] Review and approve all page copy
+- [x] Review and approve all page copy (approved 2026-12-11)
 - [ ] Public resume PDF (no phone/email) linked from Experience
-- [x] Projects page, starting with 2 entries (PR #2)
+- [x] Projects page (PR #2; Kafka card removed 2026-12-11, PR #NN)
 - [x] SEO and social: per-page meta, Open Graph image, `sitemap.xml`, `robots.txt` (favicon done) (PR #4)
 - [x] 404 page (PR #2)
 - [x] GitHub Actions CI and deploy workflow (PR #14)
@@ -119,8 +119,8 @@ Drawn from my current resume (Drive: "John Caspers Resume Template").
 
 ### Phase 3: Projects showcase
 - [x] `src/data/projects.ts` drives the project cards (title, summary, stack, repo, demo); add screenshots later
-- [ ] Review private repos (`horse-show-scheduler`, `portfolio-site`, `test-map-explorer-vibe`). Scan for secrets, polish, write READMEs, make the best ones public.
-- [ ] Build 1–2 new showcase projects that match my resume (e.g. a small Go service with a geospatial angle)
+- ~~Review old private repos~~ (dropped 2026-12-11: those repos were deleted)
+- ~~Build a new Go/geospatial showcase project~~ (dropped 2026-12-11)
 - [ ] Each project gets a README with a screenshot, how to run it, and what I learned
 
 ### Phase 4: Polish (optional)

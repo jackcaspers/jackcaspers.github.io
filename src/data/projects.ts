@@ -17,12 +17,4 @@ export const projects: Project[] = [
     demo: 'https://jackcaspers.github.io/',
     featured: true,
   },
-  {
-    name: 'Kafka producer & consumer',
-    summary:
-      'A Python producer and consumer exchanging messages through a Kafka topic, built for a graduate Big Data Engineering course at the University of Minnesota.',
-    tags: ['Python', 'Kafka'],
-    repo: 'https://github.com/jackcaspers/kafka-5709',
-    featured: true,
-  },
 ]
