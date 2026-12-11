@@ -1,9 +1,15 @@
 import { Link } from 'react-router'
 import { formatDate, type Post } from '../lib/posts'
 
-export function PostList({ posts }: { posts: Post[] }) {
+type Props = {
+  posts: Post[]
+  /** Shown when there are no posts. */
+  empty?: string
+}
+
+export function PostList({ posts, empty = 'No posts yet. The first one is on its way.' }: Props) {
   if (posts.length === 0) {
-    return <p className="muted">No posts yet. The first one is on its way.</p>
+    return <p className="muted">{empty}</p>
   }
   return (
     <ul className="post-list">

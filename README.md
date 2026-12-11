@@ -32,6 +32,7 @@ src/
   lib/frontMatter.ts       front matter parser and post file names (shared with vite.config.ts)
   lib/seo.ts               sitemap.xml / robots.txt builders
   lib/feed.ts              RSS feed builder (/feed.xml)
+  lib/postNav.ts           tag counts, tag filtering, older/newer posts
   components/PageMeta.tsx  per-page title, description, canonical and Open Graph tags
   styles/global.css        all styles (light + dark via prefers-color-scheme)
 public/                    favicon, og-image.png, static files copied as-is

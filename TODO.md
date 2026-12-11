@@ -16,7 +16,7 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 2. 🙋 **Review and approve all page copy** (Home, About, Experience, Projects) and the draft first post.
 3. 🙋 **Public resume PDF** (no phone number or email) in `public/`, linked from Experience. Needs a public version exported from the Drive resume.
 4. 🙋 **GitHub Actions deploy workflow** (build → `actions/deploy-pages`). Needs the `workflow` token scope first: run `gh auth refresh -h github.com -s workflow`. Have it run `npm run lint` and `npm test` before building, so PRs get CI too.
-5. **Tag filtering and previous/next links** on blog posts.
+5. **Code-split the bundle.** The JS is ~500 KB (156 KB gzipped) and Vite warns about chunk size. Lazy-load the post page (`react-markdown`, `remark-gfm`) so every other page loads less.
 
 ## Then: launch (Phase 1)
 
@@ -43,7 +43,6 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - Privacy-friendly analytics (GoatCounter) or none.
 - Profile README (`jackcaspers/jackcaspers`) linking to the site and latest posts.
 - Prerender each route to static HTML for better SEO and link previews. **Matters more than it looks:** GitHub Pages serves deep links like `/about` from `404.html` with an HTTP 404 status, so search engines may not index any page but `/`, and every shared link previews as the home card. Consider doing this before launch.
-- Code-split the bundle: the JS is ~500 KB (156 KB gzipped) and Vite warns about chunk size. Lazy-loading the post page (`react-markdown`, `remark-gfm`) would cut the first load for every other page.
 
 ### Housekeeping
 - Delete the merged `plan/site-roadmap` branch on GitHub.
@@ -59,3 +58,4 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - 2026-12-10: Vite + React + TypeScript scaffold, layout, all pages, Markdown blog with drafts, Docker-based dev script (PR #2).
 - 2026-12-11: SEO and social: per-page title, description, canonical and Open Graph text; Open Graph image; build-time `sitemap.xml` and `robots.txt`; first unit tests (`npm test`) (PR #4).
 - 2026-12-11: RSS feed (`/feed.xml`) built from published posts, linked in the footer and `<head>`; dev server serves the generated files too (PR #5).
+- 2026-12-11: Blog tag filtering (`/blog?tag=go`), linked post tags, and older/newer links on posts (PR #6).
