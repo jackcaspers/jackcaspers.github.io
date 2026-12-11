@@ -3,7 +3,6 @@ import { site } from '../data/site'
 import { FEED_PATH } from '../lib/feed'
 import { GitHubIcon, LinkedInIcon, RssIcon } from './Icons'
 
-const YEAR = new Date().getFullYear()
 
 const nav = [
   { to: '/about', label: 'About' },
@@ -39,7 +38,7 @@ export function Layout() {
 
       <footer className="site-footer container">
         <p className="mono muted">
-          © {YEAR} {site.name}
+          © {__BUILD_YEAR__} {site.name}
         </p>
         <SocialLinks rss />
       </footer>

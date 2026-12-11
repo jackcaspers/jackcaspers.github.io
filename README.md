@@ -51,6 +51,7 @@ src/
   lib/postNav.ts           tag counts, tag filtering, older/newer posts
   lib/highlight.ts         syntax highlighting for code blocks (pick languages here)
   lib/screenshots.ts       routes, sizes and file names for scripts/screenshots.mjs
+  lib/hydrate.ts           whether the browser can hydrate the prerendered HTML
   components/PageMeta.tsx  per-page title, description, canonical and Open Graph tags
   styles/global.css        all styles (light + dark via prefers-color-scheme)
 public/                    favicon, og-image.png, static files copied as-is
@@ -94,7 +95,7 @@ The URL is `/blog/slug`. Posts with `draft: true` appear only in the dev server 
 2. `vite build --ssr src/entry-server.tsx`: a server build of the same routes into `dist-ssr/` (temporary).
 3. `node scripts/prerender.mjs`: renders every route to static HTML (`index.html`, `about.html`, `blog.html`, `blog/<slug>.html`, …) and the not-found page to `404.html`, with each page's title, description, canonical link and Open Graph tags in `<head>`. Then deletes `dist-ssr/`.
 
-So crawlers and link previews see real pages, and GitHub Pages answers `/about` with 200. In the browser, the app renders over that HTML and handles navigation from there. Each page's tags come from its `<PageMeta>`; the site address comes from `site.url`. A page without `<PageMeta>` fails the build.
+So crawlers and link previews see real pages, and GitHub Pages answers `/about` with 200. In the browser, the app hydrates that HTML (reusing it instead of re-rendering) and handles navigation from there. Each page's `#root` records the route it was rendered for (`data-prerendered`); when the URL doesn't match (`404.html` served for an unknown URL, or a query string such as `/blog?tag=go`) the app renders from scratch instead (`src/lib/hydrate.ts`). The footer year is fixed at build time so both renders agree. Each page's tags come from its `<PageMeta>`; the site address comes from `site.url`. A page without `<PageMeta>` fails the build.
 
 ## CI and deployment
 

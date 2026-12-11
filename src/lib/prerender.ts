@@ -46,8 +46,12 @@ const metaTag = (attr: 'name' | 'property', key: string) =>
  * #root, plus the page's title, description, Open Graph text, canonical link
  * and robots tag. Throws if index.html is missing a tag it expects, so a
  * template change can't silently break link previews.
+ *
+ * `path` is the route the HTML was rendered for. It's recorded on #root as
+ * `data-prerendered`, so the browser only hydrates when the URL matches
+ * (see src/lib/hydrate.ts).
  */
-export function injectPage(template: string, appHtml: string, meta: HeadMeta): string {
+export function injectPage(template: string, appHtml: string, meta: HeadMeta, path?: string): string {
   const title = escapeHtml(meta.title)
   const description = escapeHtml(meta.description)
   let html = template
@@ -67,5 +71,6 @@ export function injectPage(template: string, appHtml: string, meta: HeadMeta): s
     html = replaceOnce(html, /<\/head>/, `  ${extraHead.join('\n    ')}\n  </head>`, '</head>')
   }
 
-  return replaceOnce(html, /<div id="root"><\/div>/, `<div id="root">${appHtml}</div>`, '<div id="root">')
+  const marker = path === undefined ? '' : ` data-prerendered="${escapeHtml(path)}"`
+  return replaceOnce(html, /<div id="root"><\/div>/, `<div id="root"${marker}>${appHtml}</div>`, '<div id="root">')
 }

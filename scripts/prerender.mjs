@@ -23,7 +23,7 @@ function write(file, html) {
 const pages = [...paths.map((path) => [path, htmlFilesFor(path, paths)]), [NOT_FOUND_PATH, ['404.html']]]
 for (const [path, files] of pages) {
   const { html, meta } = await render(path)
-  const page = injectPage(template, html, meta)
+  const page = injectPage(template, html, meta, path)
   for (const file of files) write(file, page)
   console.log(`prerendered ${path.padEnd(40)} -> ${files.join(', ')}`)
 }

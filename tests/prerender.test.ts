@@ -67,6 +67,11 @@ describe('injectPage', () => {
     assert.doesNotMatch(html, /rel="canonical"/)
   })
 
+  test('records the rendered path on #root when given', () => {
+    assert.match(injectPage(template, '<h1>Hi</h1>', meta, '/about'), /<div id="root" data-prerendered="\/about"><h1>Hi<\/h1><\/div>/)
+    assert.match(injectPage(template, '', meta), /<div id="root"><\/div>/)
+  })
+
   test('$ patterns in content are inserted literally', () => {
     const html = injectPage(template, "<p>$& $1 $'</p>", { ...meta, title: "Cost: $1 $'" })
     assert.ok(html.includes("<p>$& $1 $'</p>"))

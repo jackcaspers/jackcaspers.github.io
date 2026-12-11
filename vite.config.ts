@@ -77,4 +77,7 @@ function seoFiles(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), seoFiles(), spaFallback()],
+  // The footer's copyright year, fixed at build time so the prerendered HTML
+  // and the browser render agree (hydration needs them identical).
+  define: { __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()) },
 })
