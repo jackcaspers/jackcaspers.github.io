@@ -32,11 +32,19 @@ describe('screenshotFile', () => {
 })
 
 describe('Playwright versions', () => {
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+  const imageIn = (file: string) => {
+    const text = readFileSync(new URL(file, import.meta.url), 'utf8')
+    const image = text.match(/mcr\.microsoft\.com\/playwright:v([\d.]+)-[\w-]+@sha256:[0-9a-f]{64}/)
+    assert.ok(image, `pinned Playwright image not found in ${file}`)
+    return image
+  }
+
   test('the Docker image matches playwright-core in package.json', () => {
-    const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
-    const script = readFileSync(new URL('../scripts/screenshots.sh', import.meta.url), 'utf8')
-    const image = script.match(/mcr\.microsoft\.com\/playwright:v([\d.]+)-/)
-    assert.ok(image, 'image tag not found in scripts/screenshots.sh')
-    assert.equal(image[1], pkg.devDependencies['playwright-core'])
+    assert.equal(imageIn('../scripts/screenshots.sh')[1], pkg.devDependencies['playwright-core'])
+  })
+
+  test('CI uses the same image as the local script', () => {
+    assert.equal(imageIn('../.github/workflows/ci.yml')[0], imageIn('../scripts/screenshots.sh')[0])
   })
 })

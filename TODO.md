@@ -13,9 +13,8 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 ## Next up
 
 1. **Phone, dark-mode and Lighthouse check** before launch: review the screenshots of every page, run Lighthouse (in Docker, against `vite preview`) and fix anything under 95 in any category.
-2. **Run the screenshot smoke test in CI**: every page must load with no JavaScript errors or failed requests (`scripts/screenshots.mjs` already fails on them).
-3. **Hydrate prerendered pages** (`hydrateRoot`) instead of re-rendering over them. Needs the lazy post route loaded before hydrating, and the footer year to match the build (or be rendered client-side only). Now checkable with the screenshot tooling.
-4. 🙋 **Draft post 3**: a general Go or Kafka topic (e.g. designing a multi-stage pipeline). Needs a topic pick.
+2. **Hydrate prerendered pages** (`hydrateRoot`) instead of re-rendering over them. Needs the lazy post route loaded before hydrating, and the footer year to match the build (or be rendered client-side only). Now checkable with the screenshot tooling.
+3. 🙋 **Draft post 3**: a general Go or Kafka topic (e.g. designing a multi-stage pipeline). Needs a topic pick.
 
 ## Then: launch (Phase 1)
 
@@ -62,3 +61,4 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - 2026-12-11: Screenshot tooling: `scripts/screenshots.sh` (Playwright image in Docker, no network) saves light/dark, phone/desktop PNGs and fails on page errors (PR #16).
 - 2026-12-11: Public resume PDF (no email or phone) at `/john-caspers-resume.pdf`, linked from Experience (PR #17).
 - 2026-12-11: Draft of blog post 2, "Turning an old desktop into a Linux dev workstation" (`draft: true`) (PR #18).
+- 2026-12-11: Page smoke test in CI: every page loads in light/dark at phone/desktop widths with no JS errors or failed requests; screenshots kept as a 7-day artifact (PR #19).
