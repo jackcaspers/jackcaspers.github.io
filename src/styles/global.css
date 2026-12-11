@@ -122,6 +122,21 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Links inside running text are underlined, so they don't rely on colour
+   alone to stand out (WCAG 1.4.1). Nav, cards and buttons keep the plain look. */
+.lede a,
+.prose p a,
+.prose li a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.lede a:hover,
+.prose p a:hover,
+.prose li a:hover {
+  text-decoration-thickness: 2px;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -314,7 +329,9 @@ a:hover {
 }
 
 .card-title {
-  margin-bottom: 0.5rem;
+  /* Same look whether the card heading is an h2 or an h3. */
+  font-size: 1.05rem;
+  margin: 0 0 0.5rem;
 }
 
 .card p {

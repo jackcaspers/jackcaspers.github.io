@@ -14,7 +14,7 @@ export function Projects() {
       <p className="lede">Things I’ve built outside of work, with links to the code.</p>
       <div className="card-grid">
         {projects.map((project) => (
-          <ProjectCard key={project.name} project={project} />
+          <ProjectCard key={project.name} project={project} headingLevel={2} />
         ))}
       </div>
     </>
