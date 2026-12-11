@@ -15,9 +15,24 @@ Node isn't needed on the machine: `scripts/node.sh` runs any Node/npm command in
 ./scripts/node.sh npm run preview -- --host 0.0.0.0   # serve dist/ → http://localhost:4173
 ./scripts/node.sh npm run lint                        # oxlint
 ./scripts/node.sh npm test                            # unit tests in tests/ (Node's built-in runner)
+./scripts/screenshots.sh [routes…]                    # screenshots of dist/ → screenshots/ (see below)
 ```
 
 (`--host 0.0.0.0` makes the server listen inside the container; Docker still only exposes it on localhost.)
+
+## Screenshots
+
+`scripts/screenshots.sh` checks pages by eye without a desktop browser. It runs the official Playwright image (pinned) in Docker with no network, serves `dist/` with `vite preview` inside the container, and saves full-page PNGs in light and dark mode at phone (390 px, 2x) and desktop (1280 px) widths:
+
+```bash
+./scripts/node.sh npm run build
+./scripts/screenshots.sh                    # every static page
+./scripts/screenshots.sh /about /blog/slug  # chosen routes
+```
+
+Files are named `<route>.<phone|desktop>.<light|dark>.png` in the git-ignored `screenshots/`. The run fails if a page has a JavaScript error, a failed request or a non-200 response, so it doubles as a smoke test. Fonts come from the Linux image, so text looks slightly different from a Mac or phone.
+
+When upgrading Playwright, change the image tag in the script and `playwright-core` in `package.json` together (a test checks they match).
 
 ## Project layout
 
@@ -35,10 +50,11 @@ src/
   lib/feed.ts              RSS feed builder (/feed.xml)
   lib/postNav.ts           tag counts, tag filtering, older/newer posts
   lib/highlight.ts         syntax highlighting for code blocks (pick languages here)
+  lib/screenshots.ts       routes, sizes and file names for scripts/screenshots.mjs
   components/PageMeta.tsx  per-page title, description, canonical and Open Graph tags
   styles/global.css        all styles (light + dark via prefers-color-scheme)
 public/                    favicon, og-image.png, static files copied as-is
-scripts/                   node.sh (npm in Docker), og-image.py (social card), prerender.mjs
+scripts/                   node.sh (npm in Docker), og-image.py (social card), prerender.mjs, screenshots.sh/.mjs
 tests/                     unit tests (*.test.ts)
 ```
 
