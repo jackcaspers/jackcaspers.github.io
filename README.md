@@ -100,6 +100,8 @@ So crawlers and link previews see real pages, and GitHub Pages answers `/about` 
 
 `.github/workflows/ci.yml` runs `npm ci`, `npm run lint`, `npm test` and `npm run build` on every pull request and every push to `main`.
 
+A second job builds the site inside the same Playwright image as `scripts/screenshots.sh` and runs the screenshot script, so a page with a JavaScript error, failed request or non-200 response fails CI. The screenshots are kept as a workflow artifact for 7 days.
+
 On a push to `main` it also publishes `dist/` to GitHub Pages with `actions/deploy-pages`. The deploy job only runs while the repo is public (Pages can't serve a private repo on the free plan); until then it's skipped. To go live: make the repo public and set **Settings → Pages → Source** to **GitHub Actions**, then push to `main` or run the workflow by hand. Every route is prerendered, and `404.html` is the not-found page.
 
 Actions are pinned to commit SHAs; Dependabot keeps them up to date.
