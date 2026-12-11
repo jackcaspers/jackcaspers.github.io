@@ -64,7 +64,7 @@ tests/                         unit tests (node --test, no extra dependencies)
 - Light and dark mode through `prefers-color-scheme`.
 - Mobile-first and responsive. React for structure, but no UI component library or CSS framework.
 - Accessibility: semantic HTML, alt text, good contrast, keyboard-navigable.
-- Targets: Lighthouse 95+ in every category, page weight under 200 KB gzipped (currently ~160 KB).
+- Targets: Lighthouse 95+ in every category, page weight under 200 KB gzipped (currently ~111 KB for most pages; post pages load a further ~50 KB).
 
 ## Content
 
