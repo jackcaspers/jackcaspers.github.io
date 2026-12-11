@@ -58,4 +58,4 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - 2026-12-11: Dependabot config: weekly grouped update PRs for npm and GitHub Actions (PR #11).
 - 2026-12-11: CI workflow: lint, tests and build on every PR and push to `main`; Pages deploy job from `main`, skipped while the repo is private (PR #14).
 - 2026-12-11: Page copy approved by Jack as is.
-- 2026-12-11: Removed the Kafka project card (repo no longer exists) and dropped the plans for the deleted old repos and the geospatial showcase project (PR #NN).
+- 2026-12-11: Removed the Kafka project card (repo no longer exists) and dropped the plans for the deleted old repos and the geospatial showcase project (PR #15).
