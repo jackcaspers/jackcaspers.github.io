@@ -16,7 +16,7 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 2. 🙋 **Review and approve all page copy** (Home, About, Experience, Projects) and the draft first post.
 3. 🙋 **Public resume PDF** (no phone number or email) in `public/`, linked from Experience. Needs a public version exported from the Drive resume.
 4. 🙋 **GitHub Actions deploy workflow** (build → `actions/deploy-pages`). Needs the `workflow` token scope first: run `gh auth refresh -h github.com -s workflow`. Have it run `npm run lint` and `npm test` before building, so PRs get CI too.
-5. **Code-split the bundle.** The JS is ~500 KB (156 KB gzipped) and Vite warns about chunk size. Lazy-load the post page (`react-markdown`, `remark-gfm`) so every other page loads less.
+5. **Code syntax highlighting** on posts, styled for light and dark. Compare Shiki (build-time, no client JS) with highlight.js / `rehype-highlight` (client-side, in the lazy post chunk) on size, maintenance and licence before adding either.
 
 ## Then: launch (Phase 1)
 
@@ -27,7 +27,6 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 ## Backlog
 
 ### Blog (Phase 2)
-- Code syntax highlighting (Shiki or highlight.js), styled for light and dark.
 - Publish the first post, "Rebuilding my personal site with React" (draft written).
 - Post 2: setting up a Linux dev workstation (Kubuntu, Tailscale, backups, NVIDIA sleep fix).
 - Post 3: a general Go or Kafka topic, e.g. designing a multi-stage pipeline.
@@ -59,3 +58,4 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - 2026-12-11: SEO and social: per-page title, description, canonical and Open Graph text; Open Graph image; build-time `sitemap.xml` and `robots.txt`; first unit tests (`npm test`) (PR #4).
 - 2026-12-11: RSS feed (`/feed.xml`) built from published posts, linked in the footer and `<head>`; dev server serves the generated files too (PR #5).
 - 2026-12-11: Blog tag filtering (`/blog?tag=go`), linked post tags, and older/newer links on posts (PR #6).
+- 2026-12-11: Lazy-load the post page so the Markdown renderer isn't in the main bundle: 156 → 108.5 KB gzipped (PR #7).
