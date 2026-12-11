@@ -24,6 +24,7 @@ Node isn't needed on the machine: `scripts/node.sh` runs any Node/npm command in
 ```
 src/
   main.tsx, router.tsx     app entry and routes
+  entry-server.tsx         renders routes to HTML at build time (prerender)
   components/              Layout (header/footer), ProjectCard, PostList, Tags, Icons
   pages/                   Home, About, Experience, Projects, Blog, Post, NotFound
   data/                    site.ts (name, links), experience.ts, projects.ts
@@ -37,7 +38,7 @@ src/
   components/PageMeta.tsx  per-page title, description, canonical and Open Graph tags
   styles/global.css        all styles (light + dark via prefers-color-scheme)
 public/                    favicon, og-image.png, static files copied as-is
-scripts/                   node.sh (npm in Docker), og-image.py (social card)
+scripts/                   node.sh (npm in Docker), og-image.py (social card), prerender.mjs
 tests/                     unit tests (*.test.ts)
 ```
 
@@ -70,8 +71,14 @@ The URL is `/blog/slug`. Posts with `draft: true` appear only in the dev server 
 
 ## SEO
 
-The build writes `sitemap.xml` (every page plus published posts), `robots.txt` and the RSS feed `feed.xml` (published posts) into `dist/`, and the dev server serves the same files. It also fills `%SITE_URL%` in `index.html`. All of these take the address from `site.url`. Crawlers that don't run JavaScript (most link-preview bots) only see the defaults in `index.html`; prerendering each route would fix that (see `TODO.md`).
+`npm run build` does three things:
+
+1. `vite build`: the client app into `dist/`, plus `sitemap.xml` (every page and published post), `robots.txt` and the RSS feed `feed.xml`. The dev server serves those three files too.
+2. `vite build --ssr src/entry-server.tsx`: a server build of the same routes into `dist-ssr/` (temporary).
+3. `node scripts/prerender.mjs`: renders every route to static HTML (`index.html`, `about.html`, `blog.html`, `blog/<slug>.html`, …) and the not-found page to `404.html`, with each page's title, description, canonical link and Open Graph tags in `<head>`. Then deletes `dist-ssr/`.
+
+So crawlers and link previews see real pages, and GitHub Pages answers `/about` with 200. In the browser, the app renders over that HTML and handles navigation from there. Each page's tags come from its `<PageMeta>`; the site address comes from `site.url`. A page without `<PageMeta>` fails the build.
 
 ## Deployment
 
-Not set up yet. The plan is a GitHub Actions workflow that runs `npm run build` and publishes `dist/` to GitHub Pages. `vite.config.ts` copies `index.html` to `404.html` so deep links like `/blog/slug` work on Pages.
+Not set up yet. The plan is a GitHub Actions workflow that runs `npm run build` and publishes `dist/` to GitHub Pages. Every route is prerendered, and `404.html` is the not-found page.

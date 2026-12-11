@@ -16,7 +16,7 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 2. 🙋 **Review and approve all page copy** (Home, About, Experience, Projects) and the draft first post.
 3. 🙋 **Public resume PDF** (no phone number or email) in `public/`, linked from Experience. Needs a public version exported from the Drive resume.
 4. 🙋 **GitHub Actions deploy workflow** (build → `actions/deploy-pages`). Needs the `workflow` token scope first: run `gh auth refresh -h github.com -s workflow`. Have it run `npm run lint` and `npm test` before building, so PRs get CI too.
-5. **Prerender each route to static HTML** at build time, so `/about` etc. return real HTML with their own meta tags. Today GitHub Pages serves deep links from `404.html` with an HTTP 404 status, so search engines may index only `/`, and every shared link previews as the home card. No new dependency needed: Vite's SSR build plus `react-dom/server` and a memory router already render every page (checked 2026-12-11).
+5. **Hydrate prerendered pages** (`hydrateRoot`) instead of re-rendering over them, for a faster first interaction. Needs the lazy post route loaded before hydrating, and the footer year to match the build (or be rendered client-side only).
 
 ## Then: launch (Phase 1)
 
@@ -59,3 +59,4 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - 2026-12-11: Blog tag filtering (`/blog?tag=go`), linked post tags, and older/newer links on posts (PR #6).
 - 2026-12-11: Lazy-load the post page so the Markdown renderer isn't in the main bundle: 156 → 108.5 KB gzipped (PR #7).
 - 2026-12-11: Syntax highlighting for fenced code blocks (lowlight + 12 highlight.js grammars, site-palette colours for light and dark) (PR #8).
+- 2026-12-11: Prerender every route to static HTML with per-page head tags; `404.html` is now the real not-found page (PR #9).

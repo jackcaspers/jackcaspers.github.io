@@ -27,7 +27,7 @@ The site is a **React + TypeScript** single-page app built with **Vite**. (The f
 - **Styling:** one plain CSS file with custom properties (light/dark through `prefers-color-scheme`). No UI framework.
 - **Local dev:** Node isn't installed on the desktop. `scripts/node.sh` runs npm inside Docker (`node:26-slim`) with ports bound to `127.0.0.1` only.
 - **Deploy:** a GitHub Actions workflow (build → `actions/deploy-pages`). This needs the `gh` login to have the `workflow` scope (`gh auth refresh -h github.com -s workflow`), and the repo must be public (or the account on GitHub Pro).
-- **Known trade-off:** a client-rendered SPA has weaker SEO and link previews than static HTML. That's fine for a portfolio; if it matters later, add build-time prerendering of each route (Phase 4).
+- **Prerendering (PR #9):** the build renders every route to static HTML (`about.html`, `blog/<slug>.html`, …) with its own title, description, canonical and Open Graph tags, so search engines and link previews see real pages and GitHub Pages answers deep links with 200. The browser then renders the app over that HTML and takes over navigation.
 
 ## Site structure
 
@@ -127,7 +127,7 @@ Drawn from my current resume (Drive: "John Caspers Resume Template").
 - [ ] Custom domain (e.g. `johncaspers.dev`), with HTTPS enforced in Pages settings
 - [ ] Privacy-friendly analytics (e.g. GoatCounter), or none
 - [ ] Profile README (`jackcaspers/jackcaspers`) linking to the site and latest posts
-- [ ] Optional: prerender each route to static HTML at build time for better SEO and link previews
+- [x] Prerender each route to static HTML at build time for better SEO and link previews (PR #9)
 
 ### Ongoing habits
 - Small, frequent commits with clear messages; no batch dumps
