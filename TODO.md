@@ -62,4 +62,4 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - 2026-12-11: Public resume PDF (no email or phone) at `/john-caspers-resume.pdf`, linked from Experience (PR #17).
 - 2026-12-11: Draft of blog post 2, "Turning an old desktop into a Linux dev workstation" (`draft: true`) (PR #18).
 - 2026-12-11: Page smoke test in CI: every page loads in light/dark at phone/desktop widths with no JS errors or failed requests; screenshots kept as a 7-day artifact (PR #19).
-- 2026-12-11: Lighthouse audit (Performance, Accessibility, Best Practices, SEO all 100 on every page at phone and desktop widths) after fixing two accessibility issues: underlined links in running text, and h2 project-card titles on Projects (PR #NN).
+- 2026-12-11: Lighthouse audit (Performance, Accessibility, Best Practices, SEO all 100 on every page at phone and desktop widths) after fixing two accessibility issues: underlined links in running text, and h2 project-card titles on Projects (PR #20).
