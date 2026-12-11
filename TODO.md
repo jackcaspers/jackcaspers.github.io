@@ -60,3 +60,4 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - 2026-12-11: Lazy-load the post page so the Markdown renderer isn't in the main bundle: 156 → 108.5 KB gzipped (PR #7).
 - 2026-12-11: Syntax highlighting for fenced code blocks (lowlight + 12 highlight.js grammars, site-palette colours for light and dark) (PR #8).
 - 2026-12-11: Prerender every route to static HTML with per-page head tags; `404.html` is now the real not-found page (PR #9).
+- 2026-12-11: Dependabot config: weekly grouped update PRs for npm and GitHub Actions (PR #11).
