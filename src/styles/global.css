@@ -369,6 +369,11 @@ a.tag-link[aria-current='page'] {
   border-color: var(--accent);
 }
 
+/* The muted count is too low-contrast on the accent background in dark mode. */
+a.tag-link[aria-current='page'] .muted {
+  color: inherit;
+}
+
 .tag-filter {
   margin-bottom: 1.5rem;
 }
