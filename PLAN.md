@@ -52,8 +52,10 @@ src/data/                      site.ts, experience.ts, projects.ts (content live
 src/content/posts/             YYYY-MM-DD-slug.md blog posts
 src/lib/posts.ts               post loading + front matter parsing
 src/styles/global.css          all styles
-public/                        favicon, resume PDF, social image
+public/                        favicon, resume PDF, og-image.png (social card)
 scripts/node.sh                run npm inside Docker
+scripts/og-image.py            regenerates public/og-image.png
+tests/                         unit tests (node --test, no extra dependencies)
 ```
 
 ## Design
@@ -95,7 +97,7 @@ Drawn from my current resume (Drive: "John Caspers Resume Template").
 - [ ] Review and approve all page copy
 - [ ] Public resume PDF (no phone/email) linked from Experience
 - [x] Projects page, starting with 2 entries (PR #2)
-- [ ] SEO and social: per-page meta, Open Graph image, `sitemap.xml`, `robots.txt` (favicon done)
+- [x] SEO and social: per-page meta, Open Graph image, `sitemap.xml`, `robots.txt` (favicon done) (PR #4)
 - [x] 404 page (PR #2)
 - [ ] GitHub Actions deploy workflow (needs `workflow` token scope)
 - [ ] Check on a phone and in dark mode; run Lighthouse

@@ -1,11 +1,15 @@
+import { PageMeta } from '../components/PageMeta'
 import { ProjectCard } from '../components/ProjectCard'
 import { projects } from '../data/projects'
-import { pageTitle } from '../data/site'
 
 export function Projects() {
   return (
     <>
-      <title>{pageTitle('Projects')}</title>
+      <PageMeta
+        title="Projects"
+        description="Projects John Caspers has built outside of work, with links to the code."
+        path="/projects"
+      />
       <h1>Projects</h1>
       <p className="lede">Things I’ve built outside of work, with links to the code.</p>
       <div className="card-grid">

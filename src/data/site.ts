@@ -3,6 +3,11 @@ export const site = {
   role: 'Senior Software Engineer',
   location: 'Minneapolis, MN',
   headline: 'I build Go services, event pipelines, geospatial systems and agentic AI.',
+  // Canonical address used in sitemap.xml, robots.txt, canonical links and
+  // Open Graph tags. Change it here (only) when a custom domain is added.
+  url: 'https://jackcaspers.github.io',
+  description:
+    'John Caspers is a senior software engineer in Minneapolis building Go services, Kafka pipelines, geospatial systems and agentic AI.',
   links: {
     github: 'https://github.com/jackcaspers',
     linkedin: 'https://www.linkedin.com/in/john-a-caspers/',

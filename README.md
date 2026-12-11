@@ -14,6 +14,7 @@ Node isn't needed on the machine: `scripts/node.sh` runs any Node/npm command in
 ./scripts/node.sh npm run build                       # production build → dist/
 ./scripts/node.sh npm run preview -- --host 0.0.0.0   # serve dist/ → http://localhost:4173
 ./scripts/node.sh npm run lint                        # oxlint
+./scripts/node.sh npm test                            # unit tests in tests/ (Node's built-in runner)
 ```
 
 (`--host 0.0.0.0` makes the server listen inside the container; Docker still only exposes it on localhost.)
@@ -28,8 +29,13 @@ src/
   data/                    site.ts (name, links), experience.ts, projects.ts
   content/posts/           blog posts in Markdown
   lib/posts.ts             loads and parses posts
+  lib/frontMatter.ts       front matter parser and post file names (shared with vite.config.ts)
+  lib/seo.ts               sitemap.xml / robots.txt builders
+  components/PageMeta.tsx  per-page title, description, canonical and Open Graph tags
   styles/global.css        all styles (light + dark via prefers-color-scheme)
-public/                    favicon, static files copied as-is
+public/                    favicon, og-image.png, static files copied as-is
+scripts/                   node.sh (npm in Docker), og-image.py (social card)
+tests/                     unit tests (*.test.ts)
 ```
 
 ## Writing a blog post
@@ -51,9 +57,15 @@ The URL is `/blog/slug`. Posts with `draft: true` appear only in the dev server 
 
 ## Editing content
 
-- Name, headline and social links: `src/data/site.ts`
+- Name, headline, site URL, default description and social links: `src/data/site.ts`
+- Each page's description: the `<PageMeta>` at the top of the page component
+- Link-preview image: edit and run `python3 scripts/og-image.py` (needs Pillow), then commit `public/og-image.png`
 - Jobs, education and skills: `src/data/experience.ts`
 - Projects (and which ones are featured on the home page): `src/data/projects.ts`
+
+## SEO
+
+The build writes `sitemap.xml` (every page plus published posts) and `robots.txt` into `dist/`, and fills `%SITE_URL%` in `index.html`, all from `site.url`. Crawlers that don't run JavaScript (most link-preview bots) only see the defaults in `index.html`; prerendering each route would fix that (see `TODO.md`).
 
 ## Deployment
 

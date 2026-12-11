@@ -14,9 +14,9 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 
 1. 🙋 **Fix the Kafka project link.** `src/data/projects.ts` links to `github.com/jackcaspers/kafka-5709`, but no repo with that name exists on this account (checked 2026-12-10). Find where it lives (another account?) and either update the link, bring the repo over, or drop the card.
 2. 🙋 **Review and approve all page copy** (Home, About, Experience, Projects) and the draft first post.
-3. **SEO and social:** per-page `<title>` and description, Open Graph text card image, `sitemap.xml`, `robots.txt`.
-4. 🙋 **Public resume PDF** (no phone number or email) in `public/`, linked from Experience. Needs a public version exported from the Drive resume.
-5. 🙋 **GitHub Actions deploy workflow** (build → `actions/deploy-pages`). Needs the `workflow` token scope first: run `gh auth refresh -h github.com -s workflow`.
+3. 🙋 **Public resume PDF** (no phone number or email) in `public/`, linked from Experience. Needs a public version exported from the Drive resume.
+4. 🙋 **GitHub Actions deploy workflow** (build → `actions/deploy-pages`). Needs the `workflow` token scope first: run `gh auth refresh -h github.com -s workflow`. Have it run `npm run lint` and `npm test` before building, so PRs get CI too.
+5. **RSS feed** generated at build time (`/feed.xml`), linked in the footer and from `<head>`. Can reuse the `seo-files` Vite plugin and `src/lib/frontMatter.ts`.
 
 ## Then: launch (Phase 1)
 
@@ -28,7 +28,6 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 
 ### Blog (Phase 2)
 - Tag filtering and previous/next links on posts.
-- RSS feed generated at build time, linked in the footer.
 - Code syntax highlighting (Shiki or highlight.js), styled for light and dark.
 - Publish the first post, "Rebuilding my personal site with React" (draft written).
 - Post 2: setting up a Linux dev workstation (Kubuntu, Tailscale, backups, NVIDIA sleep fix).
@@ -44,7 +43,8 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - Custom domain (e.g. `johncaspers.dev`) with HTTPS enforced.
 - Privacy-friendly analytics (GoatCounter) or none.
 - Profile README (`jackcaspers/jackcaspers`) linking to the site and latest posts.
-- Prerender each route to static HTML for better SEO and link previews.
+- Prerender each route to static HTML for better SEO and link previews. **Matters more than it looks:** GitHub Pages serves deep links like `/about` from `404.html` with an HTTP 404 status, so search engines may not index any page but `/`, and every shared link previews as the home card. Consider doing this before launch.
+- Code-split the bundle: the JS is ~500 KB (156 KB gzipped) and Vite warns about chunk size. Lazy-loading the post page (`react-markdown`, `remark-gfm`) would cut the first load for every other page.
 
 ### Housekeeping
 - Delete the merged `plan/site-roadmap` branch on GitHub.
@@ -58,3 +58,4 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 
 - 2026-12-10: Personal website plan and roadmap (PR #1).
 - 2026-12-10: Vite + React + TypeScript scaffold, layout, all pages, Markdown blog with drafts, Docker-based dev script (PR #2).
+- 2026-12-11: SEO and social: per-page title, description, canonical and Open Graph text; Open Graph image; build-time `sitemap.xml` and `robots.txt`; first unit tests (`npm test`) (PR #4).
