@@ -113,7 +113,7 @@ Drawn from my current resume (Drive: "John Caspers Resume Template").
 - [ ] Finish and publish the first post (draft in PR #2)
 - [ ] **First 3 post ideas** (short, 500–1,000 words):
   1. "Rebuilding my personal site with React": meta, easy, ships with the launch (draft written)
-  2. Setting up a Linux dev workstation (Kubuntu, Tailscale, backups, NVIDIA sleep fix): real problems I solved (draft written, PR #NN)
+  2. Setting up a Linux dev workstation (Kubuntu, Tailscale, backups, NVIDIA sleep fix): real problems I solved (draft written, PR #18)
   3. A Go or Kafka topic from experience, e.g. designing a multi-stage pipeline (keep it general)
 - [ ] Later ideas: interview-prep learnings, agentic AI patterns (general, not employer-specific), small Go tips
 

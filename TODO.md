@@ -26,7 +26,7 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 
 ### Blog (Phase 2)
 - Publish the first post, "Rebuilding my personal site with React" (draft written).
-- 🙋 Review and publish post 2, "Turning an old desktop into a Linux dev workstation" (draft written, PR #NN).
+- 🙋 Review and publish post 2, "Turning an old desktop into a Linux dev workstation" (draft written, PR #18).
 
 ### Projects (Phase 3)
 - Add Shared Table as a project card once it's far enough along to show.
@@ -61,4 +61,4 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - 2026-12-11: Removed the Kafka project card (repo no longer exists) and dropped the plans for the deleted old repos and the geospatial showcase project (PR #15).
 - 2026-12-11: Screenshot tooling: `scripts/screenshots.sh` (Playwright image in Docker, no network) saves light/dark, phone/desktop PNGs and fails on page errors (PR #16).
 - 2026-12-11: Public resume PDF (no email or phone) at `/john-caspers-resume.pdf`, linked from Experience (PR #17).
-- 2026-12-11: Draft of blog post 2, "Turning an old desktop into a Linux dev workstation" (`draft: true`) (PR #NN).
+- 2026-12-11: Draft of blog post 2, "Turning an old desktop into a Linux dev workstation" (`draft: true`) (PR #18).
