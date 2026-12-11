@@ -3,6 +3,17 @@
 
 export type FrontMatter = Record<string, string | string[]>
 
+/** A post's metadata and Markdown body, as read from its file. */
+export type PostSource = {
+  slug: string
+  title: string
+  date: string // YYYY-MM-DD
+  summary: string
+  tags: string[]
+  draft: boolean
+  body: string
+}
+
 const FRONT_MATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/
 
 /** Minimal front matter parser: `key: value` lines, plus `[a, b]` lists. */
@@ -36,4 +47,22 @@ export function slugFromPath(path: string): string {
 
 export function isDraft(data: FrontMatter): boolean {
   return data.draft === 'true'
+}
+
+/**
+ * Reads a post file. The date comes from front matter if given, otherwise
+ * from the file name (YYYY-MM-DD-slug.md); the title falls back to the file name.
+ */
+export function readPost(path: string, raw: string): PostSource {
+  const file = baseName(path)
+  const { data, body } = parseFrontMatter(raw)
+  return {
+    slug: slugFromPath(path),
+    title: String(data.title ?? file),
+    date: String(data.date ?? file.slice(0, 10)),
+    summary: String(data.summary ?? ''),
+    tags: Array.isArray(data.tags) ? data.tags : [],
+    draft: isDraft(data),
+    body,
+  }
 }

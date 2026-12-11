@@ -3,7 +3,8 @@ import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 import { site } from './src/data/site.ts'
-import { isDraft, parseFrontMatter, slugFromPath } from './src/lib/frontMatter.ts'
+import { FEED_PATH, buildFeed } from './src/lib/feed.ts'
+import { type PostSource, readPost } from './src/lib/frontMatter.ts'
 import { buildRobots, buildSitemap } from './src/lib/seo.ts'
 
 const POSTS_DIR = resolve(import.meta.dirname, 'src/content/posts')
@@ -22,29 +23,51 @@ function spaFallback(): Plugin {
   }
 }
 
-/** Paths of published (non-draft) posts, e.g. "/blog/my-post". */
-function publishedPostPaths(): string[] {
+/** Published (non-draft) posts, newest first. Drafts never reach the sitemap or feed. */
+function publishedPosts(): PostSource[] {
   return readdirSync(POSTS_DIR)
     .filter((file) => file.endsWith('.md'))
-    .sort()
-    .reverse()
-    .filter((file) => !isDraft(parseFrontMatter(readFileSync(resolve(POSTS_DIR, file), 'utf8')).data))
-    .map((file) => `/blog/${slugFromPath(file)}`)
+    .map((file) => readPost(file, readFileSync(resolve(POSTS_DIR, file), 'utf8')))
+    .filter((post) => !post.draft)
+    .sort((a, b) => b.date.localeCompare(a.date))
 }
 
-// Fills %SITE_URL% in index.html, and writes sitemap.xml and robots.txt into
-// the build, so the site's address is defined once (in src/data/site.ts).
+/** Generated files, keyed by output path. Built on demand so the dev server sees edits. */
+function generatedFiles(): Record<string, string> {
+  const posts = publishedPosts()
+  return {
+    'sitemap.xml': buildSitemap(site.url, [...PAGES, ...posts.map((p) => `/blog/${p.slug}`)]),
+    'robots.txt': buildRobots(site.url),
+    [FEED_PATH.slice(1)]: buildFeed(site, posts),
+  }
+}
+
+const GENERATED_NAMES = new Set(['sitemap.xml', 'robots.txt', FEED_PATH.slice(1)])
+
+const CONTENT_TYPES: Record<string, string> = {
+  xml: 'application/xml; charset=utf-8',
+  txt: 'text/plain; charset=utf-8',
+}
+
+// Fills %SITE_URL% in index.html, and writes sitemap.xml, robots.txt and the
+// RSS feed into the build (and serves them from the dev server), so the site's
+// address is defined once, in src/data/site.ts.
 function seoFiles(): Plugin {
   return {
     name: 'seo-files',
     transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', site.url),
-    generateBundle() {
-      this.emitFile({
-        type: 'asset',
-        fileName: 'sitemap.xml',
-        source: buildSitemap(site.url, [...PAGES, ...publishedPostPaths()]),
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const name = req.url?.split('?')[0].slice(1) ?? ''
+        if (!GENERATED_NAMES.has(name)) return next()
+        res.setHeader('Content-Type', CONTENT_TYPES[name.split('.').pop()!])
+        res.end(generatedFiles()[name])
       })
-      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: buildRobots(site.url) })
+    },
+    generateBundle() {
+      for (const [fileName, source] of Object.entries(generatedFiles())) {
+        this.emitFile({ type: 'asset', fileName, source })
+      }
     },
   }
 }

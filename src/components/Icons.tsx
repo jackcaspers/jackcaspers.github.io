@@ -16,6 +16,16 @@ export function LinkedInIcon({ size = 18 }: IconProps) {
   )
 }
 
+export function RssIcon({ size = 18 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <circle cx="5" cy="19" r="2.25" />
+      <path d="M2.75 9.5a11.75 11.75 0 0 1 11.75 11.75h-3a8.75 8.75 0 0 0-8.75-8.75z" />
+      <path d="M2.75 2.75A18.5 18.5 0 0 1 21.25 21.25h-3A15.5 15.5 0 0 0 2.75 5.75z" />
+    </svg>
+  )
+}
+
 export function ArrowIcon({ size = 14 }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
