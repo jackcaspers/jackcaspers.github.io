@@ -107,7 +107,7 @@ Drawn from my current resume (Drive: "John Caspers Resume Template").
 ### Phase 2: Blog
 - [x] Markdown posts, blog index with dates, post page with reading time and tags (PR #2)
 - [x] Drafts (`draft: true`) shown only in dev (PR #2)
-- [ ] Tag filtering, prev/next links
+- [x] Tag filtering, prev/next links (PR #6)
 - [x] RSS feed generated at build time, linked in the footer (PR #5)
 - [ ] Code syntax highlighting (e.g. Shiki or highlight.js), styled for light and dark
 - [ ] Finish and publish the first post (draft in PR #2)

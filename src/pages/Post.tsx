@@ -4,13 +4,15 @@ import remarkGfm from 'remark-gfm'
 import { PageMeta } from '../components/PageMeta'
 import { Tags } from '../components/Tags'
 import { site } from '../data/site'
-import { formatDate, getPost } from '../lib/posts'
+import { adjacentPosts } from '../lib/postNav'
+import { formatDate, getPost, posts } from '../lib/posts'
 import { NotFound } from './NotFound'
 
 export function Post() {
   const { slug = '' } = useParams()
   const post = getPost(slug)
   if (!post) return <NotFound />
+  const { newer, older } = adjacentPosts(posts, post.slug)
 
   return (
     <article className="prose">
@@ -25,9 +27,25 @@ export function Post() {
           {post.draft && <span className="draft-badge">draft</span>}
         </p>
         <h1>{post.title}</h1>
-        <Tags tags={post.tags} />
+        <Tags tags={post.tags} linked />
       </header>
       <Markdown remarkPlugins={[remarkGfm]}>{post.body}</Markdown>
+      {(newer || older) && (
+        <nav aria-label="More posts" className="post-nav">
+          {older && (
+            <Link to={`/blog/${older.slug}`} rel="prev" className="post-nav-older">
+              <span className="mono muted small">← Older</span>
+              {older.title}
+            </Link>
+          )}
+          {newer && (
+            <Link to={`/blog/${newer.slug}`} rel="next" className="post-nav-newer">
+              <span className="mono muted small">Newer →</span>
+              {newer.title}
+            </Link>
+          )}
+        </nav>
+      )}
       <p className="back-link">
         <Link to="/blog" className="mono">
           ← All posts
