@@ -1,6 +1,9 @@
 // Pure helpers for search engines and link previews. Used by vite.config.ts at
 // build time (sitemap.xml, robots.txt) and by the PageMeta component.
 
+/** Routes that aren't blog posts. Used for the sitemap and the prerender. */
+export const STATIC_PAGES = ['/', '/about', '/experience', '/projects', '/blog']
+
 /** Absolute URL for a site path, e.g. ("https://x.dev", "/about") -> "https://x.dev/about". */
 export function absoluteUrl(siteUrl: string, path: string): string {
   const base = siteUrl.replace(/\/+$/, '')

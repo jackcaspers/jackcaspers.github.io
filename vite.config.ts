@@ -5,17 +5,18 @@ import { defineConfig, type Plugin } from 'vite'
 import { site } from './src/data/site.ts'
 import { FEED_PATH, buildFeed } from './src/lib/feed.ts'
 import { type PostSource, readPost } from './src/lib/frontMatter.ts'
-import { buildRobots, buildSitemap } from './src/lib/seo.ts'
+import { buildRobots, buildSitemap, STATIC_PAGES } from './src/lib/seo.ts'
 
 const POSTS_DIR = resolve(import.meta.dirname, 'src/content/posts')
-const PAGES = ['/', '/about', '/experience', '/projects', '/blog']
 
 // GitHub Pages serves 404.html for any unknown path. Making it a copy of
 // index.html lets the React router handle deep links like /blog/some-post.
+// `npm run build` then prerenders every route and replaces 404.html with the
+// real not-found page; this copy is the fallback for a plain `vite build`.
 function spaFallback(): Plugin {
   return {
     name: 'spa-404-fallback',
-    apply: 'build',
+    apply: (_, env) => env.command === 'build' && !env.isSsrBuild,
     closeBundle() {
       const dist = resolve(import.meta.dirname, 'dist')
       copyFileSync(resolve(dist, 'index.html'), resolve(dist, '404.html'))
@@ -36,7 +37,7 @@ function publishedPosts(): PostSource[] {
 function generatedFiles(): Record<string, string> {
   const posts = publishedPosts()
   return {
-    'sitemap.xml': buildSitemap(site.url, [...PAGES, ...posts.map((p) => `/blog/${p.slug}`)]),
+    'sitemap.xml': buildSitemap(site.url, [...STATIC_PAGES, ...posts.map((p) => `/blog/${p.slug}`)]),
     'robots.txt': buildRobots(site.url),
     [FEED_PATH.slice(1)]: buildFeed(site, posts),
   }
@@ -55,6 +56,7 @@ const CONTENT_TYPES: Record<string, string> = {
 function seoFiles(): Plugin {
   return {
     name: 'seo-files',
+    apply: (_, env) => !env.isSsrBuild, // the client build already writes these
     transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', site.url),
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
