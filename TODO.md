@@ -16,7 +16,8 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 2. 🙋 **Review and approve all page copy** (Home, About, Experience, Projects) and the draft first post.
 3. 🙋 **Public resume PDF** (no phone number or email) in `public/`, linked from Experience. Needs a public version exported from the Drive resume.
 4. 🙋 **GitHub Actions deploy workflow** (build → `actions/deploy-pages`). Needs the `workflow` token scope first: run `gh auth refresh -h github.com -s workflow`. Have it run `npm run lint` and `npm test` before building, so PRs get CI too.
-5. **Hydrate prerendered pages** (`hydrateRoot`) instead of re-rendering over them, for a faster first interaction. Needs the lazy post route loaded before hydrating, and the footer year to match the build (or be rendered client-side only).
+5. **Screenshot tooling for visual checks.** Nightly sessions have no working browser, so nothing has been checked by eye. Add a script that runs a headless browser in Docker (e.g. the official Playwright image, pinned) against `npm run preview` and saves light- and dark-mode screenshots of chosen routes at phone (390 px) and desktop (1280 px) widths. From then on, every PR that changes how a page looks gets screenshots in a `screenshots` branch, linked from the PR and the questions issue (requested by Jack 2026-12-11).
+6. **Hydrate prerendered pages** (`hydrateRoot`) instead of re-rendering over them, for a faster first interaction. Needs the lazy post route loaded before hydrating, and the footer year to match the build (or be rendered client-side only).
 
 ## Then: launch (Phase 1)
 
