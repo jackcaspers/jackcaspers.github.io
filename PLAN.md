@@ -100,7 +100,7 @@ Drawn from my current resume (Drive: "John Caspers Resume Template").
 - [x] SEO and social: per-page meta, Open Graph image, `sitemap.xml`, `robots.txt` (favicon done) (PR #4)
 - [x] 404 page (PR #2)
 - [x] GitHub Actions CI and deploy workflow (PR #14)
-- [ ] Check on a phone and in dark mode; run Lighthouse
+- [x] Check on a phone and in dark mode; run Lighthouse (all 100, PR #20)
 - [ ] Make the repo public, set Pages source to **GitHub Actions** → live
 - [ ] Add the site URL to my GitHub profile, LinkedIn and resume
 

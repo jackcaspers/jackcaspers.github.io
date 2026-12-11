@@ -12,9 +12,8 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 
 ## Next up
 
-1. **Phone, dark-mode and Lighthouse check** before launch: review the screenshots of every page, run Lighthouse (in Docker, against `vite preview`) and fix anything under 95 in any category.
-2. **Hydrate prerendered pages** (`hydrateRoot`) instead of re-rendering over them. Needs the lazy post route loaded before hydrating, and the footer year to match the build (or be rendered client-side only). Now checkable with the screenshot tooling.
-3. 🙋 **Draft post 3**: a general Go or Kafka topic (e.g. designing a multi-stage pipeline). Needs a topic pick.
+1. **Hydrate prerendered pages** (`hydrateRoot`) instead of re-rendering over them. Needs the lazy post route loaded before hydrating, and the footer year to match the build (or be rendered client-side only). Now checkable with the screenshot tooling.
+2. 🙋 **Draft post 3**: a general Go or Kafka topic (e.g. designing a multi-stage pipeline). Needs a topic pick.
 
 ## Then: launch (Phase 1)
 
@@ -35,6 +34,7 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - Update the public resume PDF whenever the Drive resume changes: export "John Caspers Resume (public)" over `public/john-caspers-resume.pdf` (tests check it has no mailto/tel links).
 
 ### Polish (Phase 4)
+- 🙋 Lighthouse's new "Agentic browsing" category scores 50: it wants an `/llms.txt` (Markdown summary of the site for AI tools) and an ARD manifest (`/.well-known/ard.json`). Add `llms.txt` at build time? Skip ARD (new, little adoption).
 - Custom domain (e.g. `johncaspers.dev`) with HTTPS enforced.
 - Privacy-friendly analytics (GoatCounter) or none.
 - Profile README (`jackcaspers/jackcaspers`) linking to the site and latest posts.
@@ -62,3 +62,4 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - 2026-12-11: Public resume PDF (no email or phone) at `/john-caspers-resume.pdf`, linked from Experience (PR #17).
 - 2026-12-11: Draft of blog post 2, "Turning an old desktop into a Linux dev workstation" (`draft: true`) (PR #18).
 - 2026-12-11: Page smoke test in CI: every page loads in light/dark at phone/desktop widths with no JS errors or failed requests; screenshots kept as a 7-day artifact (PR #19).
+- 2026-12-11: Lighthouse audit (Performance, Accessibility, Best Practices, SEO all 100 on every page at phone and desktop widths) after fixing two accessibility issues: underlined links in running text, and h2 project-card titles on Projects (PR #20).
