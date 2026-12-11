@@ -12,9 +12,8 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 
 ## Next up
 
-1. **Screenshot tooling for visual checks.** Nightly sessions have no working browser, so nothing has been checked by eye. Add a script that runs a headless browser in Docker (e.g. the official Playwright image, pinned) against `npm run preview` and saves light- and dark-mode screenshots of chosen routes at phone (390 px) and desktop (1280 px) widths. From then on, every PR that changes how a page looks gets screenshots in a `screenshots` branch, linked from the PR and the questions issue (requested by Jack 2026-12-11).
-2. **Public resume PDF** (no phone number or email) in `public/`, linked from Experience. Export the Google Doc "John Caspers Resume (public)" to PDF and check it has no email or phone before merging (answered 2026-12-11).
-3. **Blog post 2 (draft): setting up a Linux dev workstation.** Write it `draft: true` from the desktop setup notes in `~/sysadmin/hosts/desktop/` (install, NVIDIA/Wayland, mise/uv/bun/Rust, Tailscale + keys-only SSH, UFW/Docker ports, backups, nightly Claude automation). Leave out anything personal or identifying: names, emails, IPs, tailnet name, serials, UUIDs, personal paths, family, finances, documents (approved 2026-12-11).
+1. **Public resume PDF** (no phone number or email) in `public/`, linked from Experience. Export the Google Doc "John Caspers Resume (public)" to PDF and check it has no email or phone before merging (answered 2026-12-11).
+2. **Blog post 2 (draft): setting up a Linux dev workstation.** Write it `draft: true` from the desktop setup notes in `~/sysadmin/hosts/desktop/` (install, NVIDIA/Wayland, mise/uv/bun/Rust, Tailscale + keys-only SSH, UFW/Docker ports, backups, nightly Claude automation). Leave out anything personal or identifying: names, emails, IPs, tailnet name, serials, UUIDs, personal paths, family, finances, documents (approved 2026-12-11).
 
 ## Then: launch (Phase 1)
 
@@ -59,3 +58,4 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - 2026-12-11: CI workflow: lint, tests and build on every PR and push to `main`; Pages deploy job from `main`, skipped while the repo is private (PR #14).
 - 2026-12-11: Page copy approved by Jack as is.
 - 2026-12-11: Removed the Kafka project card (repo no longer exists) and dropped the plans for the deleted old repos and the geospatial showcase project (PR #15).
+- 2026-12-11: Screenshot tooling: `scripts/screenshots.sh` (Playwright image in Docker, no network) saves light/dark, phone/desktop PNGs and fails on page errors (PR #16).
