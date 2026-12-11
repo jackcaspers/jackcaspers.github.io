@@ -79,6 +79,10 @@ The URL is `/blog/slug`. Posts with `draft: true` appear only in the dev server 
 
 So crawlers and link previews see real pages, and GitHub Pages answers `/about` with 200. In the browser, the app renders over that HTML and handles navigation from there. Each page's tags come from its `<PageMeta>`; the site address comes from `site.url`. A page without `<PageMeta>` fails the build.
 
-## Deployment
+## CI and deployment
 
-Not set up yet. The plan is a GitHub Actions workflow that runs `npm run build` and publishes `dist/` to GitHub Pages. Every route is prerendered, and `404.html` is the not-found page.
+`.github/workflows/ci.yml` runs `npm ci`, `npm run lint`, `npm test` and `npm run build` on every pull request and every push to `main`.
+
+On a push to `main` it also publishes `dist/` to GitHub Pages with `actions/deploy-pages`. The deploy job only runs while the repo is public (Pages can't serve a private repo on the free plan); until then it's skipped. To go live: make the repo public and set **Settings → Pages → Source** to **GitHub Actions**, then push to `main` or run the workflow by hand. Every route is prerendered, and `404.html` is the not-found page.
+
+Actions are pinned to commit SHAs; Dependabot keeps them up to date.
