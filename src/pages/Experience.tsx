@@ -1,5 +1,6 @@
 import { PageMeta } from '../components/PageMeta'
 import { education, jobs } from '../data/experience'
+import { site } from '../data/site'
 
 export function Experience() {
   return (
@@ -10,6 +11,13 @@ export function Experience() {
         path="/experience"
       />
       <h1>Experience</h1>
+      <p className="lede">
+        Also as a one-page{' '}
+        <a href={site.resumePdf} type="application/pdf">
+          resume (PDF)
+        </a>
+        .
+      </p>
 
       <ol className="timeline">
         {jobs.map((job) => (

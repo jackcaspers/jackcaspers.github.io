@@ -95,7 +95,7 @@ Drawn from my current resume (Drive: "John Caspers Resume Template").
 - [x] About page (draft copy, PR #2)
 - [x] Experience page (PR #2)
 - [x] Review and approve all page copy (approved 2026-12-11)
-- [ ] Public resume PDF (no phone/email) linked from Experience
+- [x] Public resume PDF (no phone/email) linked from Experience (PR #17)
 - [x] Projects page (PR #2; Kafka card removed 2026-12-11, PR #15)
 - [x] SEO and social: per-page meta, Open Graph image, `sitemap.xml`, `robots.txt` (favicon done) (PR #4)
 - [x] 404 page (PR #2)
