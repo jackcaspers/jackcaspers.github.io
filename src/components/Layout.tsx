@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
 import { site } from '../data/site'
-import { GitHubIcon, LinkedInIcon } from './Icons'
+import { FEED_PATH } from '../lib/feed'
+import { GitHubIcon, LinkedInIcon, RssIcon } from './Icons'
 
 const YEAR = new Date().getFullYear()
 
@@ -40,14 +41,15 @@ export function Layout() {
         <p className="mono muted">
           © {YEAR} {site.name}
         </p>
-        <SocialLinks />
+        <SocialLinks rss />
       </footer>
       <ScrollRestoration />
     </>
   )
 }
 
-export function SocialLinks() {
+/** GitHub and LinkedIn links, plus the RSS feed when `rss` is set (footer only). */
+export function SocialLinks({ rss = false }: { rss?: boolean }) {
   return (
     <ul className="social">
       <li>
@@ -60,6 +62,13 @@ export function SocialLinks() {
           <LinkedInIcon /> LinkedIn
         </a>
       </li>
+      {rss && (
+        <li>
+          <a href={FEED_PATH} type="application/rss+xml">
+            <RssIcon /> RSS
+          </a>
+        </li>
+      )}
     </ul>
   )
 }

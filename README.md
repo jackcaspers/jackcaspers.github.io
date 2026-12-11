@@ -31,6 +31,7 @@ src/
   lib/posts.ts             loads and parses posts
   lib/frontMatter.ts       front matter parser and post file names (shared with vite.config.ts)
   lib/seo.ts               sitemap.xml / robots.txt builders
+  lib/feed.ts              RSS feed builder (/feed.xml)
   components/PageMeta.tsx  per-page title, description, canonical and Open Graph tags
   styles/global.css        all styles (light + dark via prefers-color-scheme)
 public/                    favicon, og-image.png, static files copied as-is
@@ -65,7 +66,7 @@ The URL is `/blog/slug`. Posts with `draft: true` appear only in the dev server 
 
 ## SEO
 
-The build writes `sitemap.xml` (every page plus published posts) and `robots.txt` into `dist/`, and fills `%SITE_URL%` in `index.html`, all from `site.url`. Crawlers that don't run JavaScript (most link-preview bots) only see the defaults in `index.html`; prerendering each route would fix that (see `TODO.md`).
+The build writes `sitemap.xml` (every page plus published posts), `robots.txt` and the RSS feed `feed.xml` (published posts) into `dist/`, and the dev server serves the same files. It also fills `%SITE_URL%` in `index.html`. All of these take the address from `site.url`. Crawlers that don't run JavaScript (most link-preview bots) only see the defaults in `index.html`; prerendering each route would fix that (see `TODO.md`).
 
 ## Deployment
 

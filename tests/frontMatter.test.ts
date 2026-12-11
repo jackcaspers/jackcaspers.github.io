@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
-import { baseName, isDraft, parseFrontMatter, slugFromPath } from '../src/lib/frontMatter.ts'
+import { baseName, isDraft, parseFrontMatter, readPost, slugFromPath } from '../src/lib/frontMatter.ts'
 
 describe('parseFrontMatter', () => {
   test('reads strings, quoted strings and lists', () => {
@@ -38,5 +38,29 @@ describe('isDraft', () => {
     assert.equal(isDraft({ draft: 'true' }), true)
     assert.equal(isDraft({ draft: 'false' }), false)
     assert.equal(isDraft({}), false)
+  })
+})
+
+describe('readPost', () => {
+  test('reads metadata from front matter', () => {
+    const raw = '---\ntitle: Hello\nsummary: Short\ntags: [go]\ndate: 2026-12-12\ndraft: true\n---\nBody'
+    assert.deepEqual(readPost('posts/2026-12-10-hello.md', raw), {
+      slug: 'hello',
+      title: 'Hello',
+      date: '2026-12-12',
+      summary: 'Short',
+      tags: ['go'],
+      draft: true,
+      body: 'Body',
+    })
+  })
+
+  test('falls back to the file name for the date and title', () => {
+    const post = readPost('2026-12-10-hello.md', 'Just a body')
+    assert.equal(post.date, '2026-12-10')
+    assert.equal(post.title, '2026-12-10-hello')
+    assert.equal(post.summary, '')
+    assert.deepEqual(post.tags, [])
+    assert.equal(post.draft, false)
   })
 })

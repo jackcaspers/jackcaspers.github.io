@@ -16,7 +16,7 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 2. 🙋 **Review and approve all page copy** (Home, About, Experience, Projects) and the draft first post.
 3. 🙋 **Public resume PDF** (no phone number or email) in `public/`, linked from Experience. Needs a public version exported from the Drive resume.
 4. 🙋 **GitHub Actions deploy workflow** (build → `actions/deploy-pages`). Needs the `workflow` token scope first: run `gh auth refresh -h github.com -s workflow`. Have it run `npm run lint` and `npm test` before building, so PRs get CI too.
-5. **RSS feed** generated at build time (`/feed.xml`), linked in the footer and from `<head>`. Can reuse the `seo-files` Vite plugin and `src/lib/frontMatter.ts`.
+5. **Tag filtering and previous/next links** on blog posts.
 
 ## Then: launch (Phase 1)
 
@@ -27,7 +27,6 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 ## Backlog
 
 ### Blog (Phase 2)
-- Tag filtering and previous/next links on posts.
 - Code syntax highlighting (Shiki or highlight.js), styled for light and dark.
 - Publish the first post, "Rebuilding my personal site with React" (draft written).
 - Post 2: setting up a Linux dev workstation (Kubuntu, Tailscale, backups, NVIDIA sleep fix).
@@ -59,3 +58,4 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - 2026-12-10: Personal website plan and roadmap (PR #1).
 - 2026-12-10: Vite + React + TypeScript scaffold, layout, all pages, Markdown blog with drafts, Docker-based dev script (PR #2).
 - 2026-12-11: SEO and social: per-page title, description, canonical and Open Graph text; Open Graph image; build-time `sitemap.xml` and `robots.txt`; first unit tests (`npm test`) (PR #4).
+- 2026-12-11: RSS feed (`/feed.xml`) built from published posts, linked in the footer and `<head>`; dev server serves the generated files too (PR #5).
