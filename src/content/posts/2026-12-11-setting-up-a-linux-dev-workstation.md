@@ -14,7 +14,7 @@ The one piece of hardware that needed care was the GPU. NVIDIA's Pascal cards ar
 
 ## The bug: a black screen after sleep
 
-Sleep worked, but waking up left a black screen. The NVIDIA driver's resume step was hanging, and the obvious fix (turning off NVIDIA's suspend services) only traded the black screen for a corrupted desktop. The real fix was one module option, `nvidia_drm fbdev=0`. That hunt gets its own post.
+Sleep worked, but waking up left a black screen. The NVIDIA driver's resume step was hanging, and the obvious fix (turning off NVIDIA's suspend services) only traded the black screen for a corrupted desktop. The real fix was one module option, `nvidia_drm fbdev=0`. That hunt gets [its own post](/blog/nvidia-black-screen-after-sleep).
 
 ## One tool for language versions
 

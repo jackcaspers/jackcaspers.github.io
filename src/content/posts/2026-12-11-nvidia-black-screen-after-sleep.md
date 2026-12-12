@@ -2,7 +2,6 @@
 title: "A black screen after sleep: chasing an NVIDIA resume hang"
 summary: Waking my Linux desktop left a black screen. The obvious fix made it worse; the real one was a single module option.
 tags: [linux, nvidia, debugging]
-draft: true
 ---
 
 My Linux desktop (Kubuntu on Wayland, with an older NVIDIA GTX 1070) went to sleep fine. Waking it up was the problem: the machine came back, but the screen stayed black. This post is how I tracked it down, the fix I nearly kept, and the one-line change that actually solved it.
