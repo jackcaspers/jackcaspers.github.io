@@ -2,9 +2,11 @@ import { copyFileSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
+import { projects } from './src/data/projects.ts'
 import { site } from './src/data/site.ts'
 import { FEED_PATH, buildFeed } from './src/lib/feed.ts'
 import { type PostSource, readPost } from './src/lib/frontMatter.ts'
+import { LLMS_PATH, buildLlmsTxt } from './src/lib/llms.ts'
 import { buildRobots, buildSitemap, STATIC_PAGES } from './src/lib/seo.ts'
 
 const POSTS_DIR = resolve(import.meta.dirname, 'src/content/posts')
@@ -40,19 +42,25 @@ function generatedFiles(): Record<string, string> {
     'sitemap.xml': buildSitemap(site.url, [...STATIC_PAGES, ...posts.map((p) => `/blog/${p.slug}`)]),
     'robots.txt': buildRobots(site.url),
     [FEED_PATH.slice(1)]: buildFeed(site, posts),
+    [LLMS_PATH.slice(1)]: buildLlmsTxt(site, posts, projects),
   }
 }
 
-const GENERATED_NAMES = new Set(['sitemap.xml', 'robots.txt', FEED_PATH.slice(1)])
+const GENERATED_NAMES = new Set([
+  'sitemap.xml',
+  'robots.txt',
+  FEED_PATH.slice(1),
+  LLMS_PATH.slice(1),
+])
 
 const CONTENT_TYPES: Record<string, string> = {
   xml: 'application/xml; charset=utf-8',
   txt: 'text/plain; charset=utf-8',
 }
 
-// Fills %SITE_URL% in index.html, and writes sitemap.xml, robots.txt and the
-// RSS feed into the build (and serves them from the dev server), so the site's
-// address is defined once, in src/data/site.ts.
+// Fills %SITE_URL% in index.html, and writes sitemap.xml, robots.txt, the RSS
+// feed and llms.txt into the build (and serves them from the dev server), so
+// the site's address is defined once, in src/data/site.ts.
 function seoFiles(): Plugin {
   return {
     name: 'seo-files',

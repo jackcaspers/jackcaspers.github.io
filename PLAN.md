@@ -39,6 +39,7 @@ The site is a **React + TypeScript** single-page app built with **Vite**. (The f
 /blog/            Post list, newest first, with tags
 /blog/<slug>/     Individual posts
 /feed.xml         RSS feed (generated at build time, Phase 2)
+/llms.txt         Markdown summary of the site for AI tools (generated at build time)
 *                 Friendly not-found page
 ```
 
@@ -128,6 +129,7 @@ Drawn from my current resume (Drive: "John Caspers Resume Template").
 - [ ] Privacy-friendly analytics (e.g. GoatCounter), or none
 - [ ] Profile README (`jackcaspers/jackcaspers`) linking to the site and latest posts
 - [x] Prerender each route to static HTML at build time for better SEO and link previews (PR #9)
+- [x] `/llms.txt` (Markdown site summary for AI tools) generated at build time (PR #23)
 
 ### Ongoing habits
 - Small, frequent commits with clear messages; no batch dumps
