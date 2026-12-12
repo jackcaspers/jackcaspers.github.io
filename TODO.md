@@ -33,7 +33,6 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - Update the public resume PDF whenever the Drive resume changes: export "John Caspers Resume (public)" over `public/john-caspers-resume.pdf` (tests check it has no mailto/tel links).
 
 ### Polish (Phase 4)
-- 🙋 Lighthouse's new "Agentic browsing" category scores 50: it wants an `/llms.txt` (Markdown summary of the site for AI tools) and an ARD manifest (`/.well-known/ard.json`). Add `llms.txt` at build time? Skip ARD (new, little adoption).
 - Custom domain (e.g. `johncaspers.dev`) with HTTPS enforced.
 - Privacy-friendly analytics (GoatCounter) or none.
 - Profile README (`jackcaspers/jackcaspers`) linking to the site and latest posts.
@@ -64,3 +63,4 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - 2026-12-11: Lighthouse audit (Performance, Accessibility, Best Practices, SEO all 100 on every page at phone and desktop widths) after fixing two accessibility issues: underlined links in running text, and h2 project-card titles on Projects (PR #20).
 - 2026-12-11: Hydrate prerendered pages instead of re-rendering them (lazy post route loaded first, build-time footer year; falls back to a full render on 404.html or with a query string) (PR #21).
 - 2026-12-11: Home city is now "Edina, MN" everywhere, matching the resume (PR #22).
+- 2026-12-11: `/llms.txt` generated at build time (pages, published posts, projects, contact links) for Lighthouse's "Agentic browsing" check; ARD manifest skipped by decision (PR #23).
