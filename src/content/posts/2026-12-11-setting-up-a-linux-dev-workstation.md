@@ -58,6 +58,8 @@ The newest piece: a systemd timer that runs headless Claude Code sessions overni
 
 It also watches its own usage and stops cleanly before hitting limits, pushing any work in progress so the next session can continue. It's been a good way to make steady progress on side projects without giving up evenings, and writing the rules down forced me to be clear about what "done" means.
 
+[How I build side projects now](/blog/how-i-build-side-projects-now) covers how I work with it day to day.
+
 ## What I'd do again
 
 - Fix root causes, even when a workaround is right there.

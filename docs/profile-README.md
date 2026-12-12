@@ -14,6 +14,7 @@ I work on last-mile delivery at Shipt, a Target subsidiary: Go microservices, hi
 
 ## Latest posts
 
+- [How I build side projects now](https://jackcaspers.github.io/blog/how-i-build-side-projects-now)
 - [A black screen after sleep: chasing an NVIDIA resume hang](https://jackcaspers.github.io/blog/nvidia-black-screen-after-sleep)
 - [Turning an old desktop into a Linux dev workstation](https://jackcaspers.github.io/blog/setting-up-a-linux-dev-workstation)
 - [Rebuilding my personal site with React](https://jackcaspers.github.io/blog/rebuilding-my-site-with-react)
