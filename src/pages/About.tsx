@@ -7,12 +7,12 @@ export function About() {
     <article className="prose">
       <PageMeta
         title="About"
-        description="About John Caspers, a software engineer in Minneapolis who builds Go services, event pipelines, geospatial tools and multi-agent AI."
+        description="About John Caspers, a software engineer in Edina, MN, who builds Go services, event pipelines, geospatial tools and multi-agent AI."
         path="/about"
       />
       <h1>About</h1>
       <p>
-        I’m a software engineer in Minneapolis with about seven years of experience building
+        I’m a software engineer in Edina, Minnesota, with about seven years of experience building
         backend systems and web applications. Today I’m a senior engineer at Shipt, where I work on
         the systems behind Target’s last-mile delivery: Go services, event pipelines, geospatial
         analysis and, more recently, multi-agent AI.

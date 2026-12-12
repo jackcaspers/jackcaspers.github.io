@@ -63,3 +63,4 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - 2026-12-11: Page smoke test in CI: every page loads in light/dark at phone/desktop widths with no JS errors or failed requests; screenshots kept as a 7-day artifact (PR #19).
 - 2026-12-11: Lighthouse audit (Performance, Accessibility, Best Practices, SEO all 100 on every page at phone and desktop widths) after fixing two accessibility issues: underlined links in running text, and h2 project-card titles on Projects (PR #20).
 - 2026-12-11: Hydrate prerendered pages instead of re-rendering them (lazy post route loaded first, build-time footer year; falls back to a full render on 404.html or with a query string) (PR #21).
+- 2026-12-11: Home city is now "Edina, MN" everywhere, matching the resume (PR #22).

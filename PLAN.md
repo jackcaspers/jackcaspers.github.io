@@ -6,7 +6,7 @@ _Drafted 2026-12-10. Working document; update it as decisions are made._
 
 A clean, fast personal site that someone reviewing my application (a recruiter, hiring manager or interviewer) can skim in about 60 seconds. It should leave them with:
 
-1. **Who I am:** a Senior Software Engineer (Go, Kafka, geospatial, agentic AI) based in the Twin Cities.
+1. **Who I am:** a Senior Software Engineer (Go, Kafka, geospatial, agentic AI) based in Edina, MN (Twin Cities).
 2. **Proof of work:** projects with code links, plus writing that shows how I think.
 3. **How to reach me:** GitHub and LinkedIn.
 
@@ -76,7 +76,7 @@ Drawn from my current resume (Drive: "John Caspers Resume Template").
 
 ### Privacy and confidentiality rules
 
-- **Don't publish my phone number or street-level location.** "Minneapolis / Twin Cities, MN" is enough.
+- **Don't publish my phone number or street-level location.** "Edina, MN" (as on the resume) is enough.
 - **No email address** on the site; contact is through GitHub and LinkedIn.
 - **The resume PDF on the site** is a public version without the phone number or email address.
 - **Work projects:** describe them only at the level the resume already does. No internal names, architecture details, metrics beyond the resume, or code. Check anything questionable against Shipt/Target's public-disclosure policy.
