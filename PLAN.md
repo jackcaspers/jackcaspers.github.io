@@ -112,10 +112,10 @@ Drawn from my current resume (Drive: "John Caspers Resume Template").
 - [x] RSS feed generated at build time, linked in the footer (PR #5)
 - [x] Code syntax highlighting (lowlight / highlight.js grammars), styled for light and dark (PR #8)
 - [x] Finish and publish the first post (PR #24)
-- [ ] **First 3 post ideas** (short, 500–1,000 words):
-  1. "Rebuilding my personal site with React": meta, easy, ships with the launch (draft written)
+- [x] **First 3 post ideas** (short, 500–1,000 words):
+  1. "Rebuilding my personal site with React": meta, easy, ships with the launch (published, PR #24)
   2. Setting up a Linux dev workstation (Kubuntu, Tailscale, backups): real problems I solved (published, PR #24)
-  3. The NVIDIA black-screen-after-sleep bug, pulled out of post 2 (draft, PR #24)
+  3. The NVIDIA black-screen-after-sleep bug, pulled out of post 2 (drafted PR #24, published PR #25)
 - [ ] Later ideas: a general Go or Kafka topic (e.g. designing a multi-stage pipeline), interview-prep learnings, agentic AI patterns (general, not employer-specific), small Go tips
 
 ### Phase 3: Projects showcase

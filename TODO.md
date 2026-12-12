@@ -12,8 +12,7 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 
 ## Next up
 
-1. 🙋 **Review post 3** (draft): "A black screen after sleep: chasing an NVIDIA resume hang" (PR #24). When published, link it from post 2's short sleep-bug section.
-2. 🙋 **AI-assistance note:** switch from the hand-written line at the end of each post to an `aiAssisted: true` front-matter flag that renders it? (asked in the questions issue)
+1. **AI-assistance note as a flag:** replace the hand-written line at the end of each post with an `aiAssisted: true` front-matter flag that renders the note below the post, on all three posts (Jack said yes).
 
 ## Then: launch (Phase 1)
 
@@ -64,3 +63,4 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - 2026-12-11: Home city is now "Edina, MN" everywhere, matching the resume (PR #22).
 - 2026-12-11: `/llms.txt` generated at build time (pages, published posts, projects, contact links) for Lighthouse's "Agentic browsing" check; ARD manifest skipped by decision (PR #23).
 - 2026-12-11: Published post 1 (refreshed: prerendering, hydration, CI) and post 2 (sleep bug cut to a summary), both with an AI-assistance note; drafted post 3, the sleep-bug story; test that published posts only link to published posts (PR #24).
+- 2026-12-11: Published post 3, "A black screen after sleep: chasing an NVIDIA resume hang", and linked it from post 2's sleep-bug summary (PR #25).
