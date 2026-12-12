@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
-import { baseName, isDraft, parseFrontMatter, readPost, slugFromPath } from '../src/lib/frontMatter.ts'
+import { baseName, isAiAssisted, isDraft, parseFrontMatter, readPost, slugFromPath } from '../src/lib/frontMatter.ts'
 
 describe('parseFrontMatter', () => {
   test('reads strings, quoted strings and lists', () => {
@@ -41,9 +41,17 @@ describe('isDraft', () => {
   })
 })
 
+describe('isAiAssisted', () => {
+  test('only aiAssisted: true is AI-assisted', () => {
+    assert.equal(isAiAssisted({ aiAssisted: 'true' }), true)
+    assert.equal(isAiAssisted({ aiAssisted: 'false' }), false)
+    assert.equal(isAiAssisted({}), false)
+  })
+})
+
 describe('readPost', () => {
   test('reads metadata from front matter', () => {
-    const raw = '---\ntitle: Hello\nsummary: Short\ntags: [go]\ndate: 2026-12-12\ndraft: true\n---\nBody'
+    const raw = '---\ntitle: Hello\nsummary: Short\ntags: [go]\ndate: 2026-12-12\ndraft: true\naiAssisted: true\n---\nBody'
     assert.deepEqual(readPost('posts/2026-12-10-hello.md', raw), {
       slug: 'hello',
       title: 'Hello',
@@ -51,6 +59,7 @@ describe('readPost', () => {
       summary: 'Short',
       tags: ['go'],
       draft: true,
+      aiAssisted: true,
       body: 'Body',
     })
   })
@@ -62,5 +71,6 @@ describe('readPost', () => {
     assert.equal(post.summary, '')
     assert.deepEqual(post.tags, [])
     assert.equal(post.draft, false)
+    assert.equal(post.aiAssisted, false)
   })
 })

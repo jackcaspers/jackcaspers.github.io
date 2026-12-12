@@ -2,6 +2,7 @@
 title: Turning an old desktop into a Linux dev workstation
 summary: Kubuntu on a 2015-era PC with an NVIDIA card, one toolchain manager, private remote access, tested backups and a coding agent that works overnight.
 tags: [linux, tooling, homelab]
+aiAssisted: true
 ---
 
 I had a desktop from 2015 sitting mostly idle: a quad-core Skylake i5, 16 GB of RAM, a GTX 1070 and one SATA SSD. I turned it into the machine I actually develop on, reachable from my laptop and my phone. This post covers what I set up, what broke, and what I'd do the same way again.
@@ -64,5 +65,3 @@ It also watches its own usage and stops cleanly before hitting limits, pushing a
 - Make remote access private by default, and remember that Docker ignores your firewall.
 - Restore from backups on purpose, before you need to.
 - Write down how the machine is set up. These notes became this post.
-
-*This post was drafted with AI assistance and reviewed and edited by me.*

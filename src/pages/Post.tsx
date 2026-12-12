@@ -36,6 +36,11 @@ export function Post() {
       <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={REHYPE_PLUGINS}>
         {post.body}
       </Markdown>
+      {post.aiAssisted && (
+        <p className="ai-note">
+          <em>{site.aiAssistedNote}</em>
+        </p>
+      )}
       {(newer || older) && (
         <nav aria-label="More posts" className="post-nav">
           {older && (

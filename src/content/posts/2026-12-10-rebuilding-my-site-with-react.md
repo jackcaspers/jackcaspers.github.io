@@ -2,6 +2,7 @@
 title: Rebuilding my personal site with React
 summary: Why I replaced a three-year-old "Hello World" page with a small React app that prerenders to static HTML, and the choices behind it.
 tags: [react, typescript, vite, meta]
+aiAssisted: true
 ---
 
 For a long time, my personal site was a single HTML file that said "Hello World". This post covers how I rebuilt it and why I made the choices I did.
@@ -59,5 +60,3 @@ Much of this site was built by a coding agent working overnight from a written t
 ## What's next
 
 More projects, more posts, and eventually a custom domain.
-
-*This post was drafted with AI assistance and reviewed and edited by me.*

@@ -11,6 +11,8 @@ export const site = {
   // Public resume (no email or phone), exported from the Google Doc
   // "John Caspers Resume (public)". Replace the file in public/ to update it.
   resumePdf: '/john-caspers-resume.pdf',
+  // Shown below every post with `aiAssisted: true` in its front matter.
+  aiAssistedNote: 'This post was drafted with AI assistance and reviewed and edited by me.',
   links: {
     github: 'https://github.com/jackcaspers',
     linkedin: 'https://www.linkedin.com/in/john-a-caspers/',

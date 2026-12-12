@@ -68,6 +68,7 @@ Add a Markdown file to `src/content/posts/` named `YYYY-MM-DD-slug.md`:
 title: My post title
 summary: One-sentence summary shown in the post list.
 tags: [go, kafka]
+aiAssisted: true
 draft: true
 ---
 
@@ -77,6 +78,8 @@ Post body in Markdown (GitHub-flavored: tables, task lists, code blocks).
 Fenced code blocks are highlighted when they name a language (` ```go `). Only the languages registered in `src/lib/highlight.ts` are bundled (bash, css, diff, dockerfile, go, javascript, json, python, sql, typescript, xml/html, yaml); add a grammar there if a post needs another.
 
 The URL is `/blog/slug`. Posts with `draft: true` appear only in the dev server (marked "draft") and are left out of production builds. Remove the line to publish.
+
+`aiAssisted: true` renders the AI-assistance note (`site.aiAssistedNote` in `src/data/site.ts`) below the post. Don't write the note into the post itself; a test checks that every post sets the flag and doesn't repeat the note.
 
 ## Editing content
 
