@@ -1,7 +1,7 @@
 <!--
-Draft for the GitHub profile README. To use it: create a public repo named
-`jackcaspers/jackcaspers`, add a README.md with everything below this comment,
-and it shows at the top of https://github.com/jackcaspers.
+Source for the GitHub profile README, live in the public repo
+`jackcaspers/jackcaspers` (everything below this comment). Update it there by
+hand when a new post is published; it shows at https://github.com/jackcaspers.
 -->
 
 # Hi, I'm John 👋
