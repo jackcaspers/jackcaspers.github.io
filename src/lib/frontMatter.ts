@@ -11,6 +11,7 @@ export type PostSource = {
   summary: string
   tags: string[]
   draft: boolean
+  aiAssisted: boolean // renders site.aiAssistedNote below the post
   body: string
 }
 
@@ -49,6 +50,10 @@ export function isDraft(data: FrontMatter): boolean {
   return data.draft === 'true'
 }
 
+export function isAiAssisted(data: FrontMatter): boolean {
+  return data.aiAssisted === 'true'
+}
+
 /**
  * Reads a post file. The date comes from front matter if given, otherwise
  * from the file name (YYYY-MM-DD-slug.md); the title falls back to the file name.
@@ -63,6 +68,7 @@ export function readPost(path: string, raw: string): PostSource {
     summary: String(data.summary ?? ''),
     tags: Array.isArray(data.tags) ? data.tags : [],
     draft: isDraft(data),
+    aiAssisted: isAiAssisted(data),
     body,
   }
 }

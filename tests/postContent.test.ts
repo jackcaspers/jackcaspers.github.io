@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, test } from 'node:test'
+import { site } from '../src/data/site.ts'
 import { readPost } from '../src/lib/frontMatter.ts'
 
 // Checks on the real posts in src/content/posts.
@@ -10,7 +11,6 @@ const posts = readdirSync(dir)
   .map((file) => readPost(file, readFileSync(new URL(file, dir), 'utf8')))
 const published = new Set(posts.filter((p) => !p.draft).map((p) => p.slug))
 
-const AI_NOTE = '*This post was drafted with AI assistance and reviewed and edited by me.*'
 
 describe('post content', () => {
   for (const post of posts) {
@@ -18,8 +18,11 @@ describe('post content', () => {
       assert.ok(post.title && post.summary && post.tags.length > 0)
     })
 
-    test(`${post.slug}: ends with the AI-assistance note`, () => {
-      assert.ok(post.body.trimEnd().endsWith(AI_NOTE))
+    // Every post so far is AI-assisted. The note is rendered from the flag,
+    // so it must not also be written into the body.
+    test(`${post.slug}: sets aiAssisted and doesn't repeat the note in the body`, () => {
+      assert.equal(post.aiAssisted, true)
+      assert.ok(!post.body.includes(site.aiAssistedNote))
     })
 
     if (post.draft) continue

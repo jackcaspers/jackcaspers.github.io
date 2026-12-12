@@ -12,7 +12,7 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 
 ## Next up
 
-1. **AI-assistance note as a flag:** replace the hand-written line at the end of each post with an `aiAssisted: true` front-matter flag that renders the note below the post, on all three posts (Jack said yes).
+Nothing unblocked right now: launch (below) is waiting on Jack, and the Backlog items are decisions for him.
 
 ## Then: launch (Phase 1)
 
@@ -64,3 +64,4 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 - 2026-12-11: `/llms.txt` generated at build time (pages, published posts, projects, contact links) for Lighthouse's "Agentic browsing" check; ARD manifest skipped by decision (PR #23).
 - 2026-12-11: Published post 1 (refreshed: prerendering, hydration, CI) and post 2 (sleep bug cut to a summary), both with an AI-assistance note; drafted post 3, the sleep-bug story; test that published posts only link to published posts (PR #24).
 - 2026-12-11: Published post 3, "A black screen after sleep: chasing an NVIDIA resume hang", and linked it from post 2's sleep-bug summary (PR #25).
+- 2026-12-11: AI-assistance note now comes from an `aiAssisted: true` front-matter flag (wording in `site.aiAssistedNote`), used on all three posts; test checks every post sets it (PR #26).

@@ -2,6 +2,7 @@
 title: "A black screen after sleep: chasing an NVIDIA resume hang"
 summary: Waking my Linux desktop left a black screen. The obvious fix made it worse; the real one was a single module option.
 tags: [linux, nvidia, debugging]
+aiAssisted: true
 ---
 
 My Linux desktop (Kubuntu on Wayland, with an older NVIDIA GTX 1070) went to sleep fine. Waking it up was the problem: the machine came back, but the screen stayed black. This post is how I tracked it down, the fix I nearly kept, and the one-line change that actually solved it.
@@ -50,5 +51,3 @@ I can't say exactly why the framebuffer console made the resume step hang, only 
 - **Clean up the debugging.** The temporary sysctl settings and the failed experiments were all reverted, so the final setup has exactly one change.
 
 One more note for older cards: the GTX 1070 is a Pascal card, and NVIDIA supports Pascal only up to the 580 driver series. I'm staying on that branch, and I check `nvidia-smi` after every kernel update, since the kernel modules and the driver update together.
-
-*This post was drafted with AI assistance and reviewed and edited by me.*
