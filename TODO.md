@@ -12,12 +12,11 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 
 ## Next up
 
-Nothing unblocked right now: launch (below) is waiting on Jack, and the Backlog items are decisions for him.
-
-## Then: launch (Phase 1)
-
-- 🙋 Make the repo public and set the Pages source to **GitHub Actions** → site goes live. The CI workflow's deploy job is ready and runs on the next push to `main` once the repo is public.
+- Draft the profile README as `docs/profile-README.md`; Jack creates `jackcaspers/jackcaspers` and pastes it in. PR stays open for Jack's review.
+- Draft the post on Jack's AI development setup (desktop, MacBook, phone; `draft: true`, `aiAssisted: true`). PR stays open for Jack's review; once published, link it from post 2's overnight-agent section.
 - 🙋 Add the site URL to the GitHub profile, LinkedIn and resume.
+
+Blog posts are on hold until Jack asks: draft only the post he requested.
 
 ## Backlog
 
@@ -31,9 +30,7 @@ Nothing unblocked right now: launch (below) is waiting on Jack, and the Backlog 
 - Update the public resume PDF whenever the Drive resume changes: export "John Caspers Resume (public)" over `public/john-caspers-resume.pdf` (tests check it has no mailto/tel links).
 
 ### Polish (Phase 4)
-- Custom domain (e.g. `johncaspers.dev`) with HTTPS enforced.
-- Privacy-friendly analytics (GoatCounter) or none.
-- Profile README (`jackcaspers/jackcaspers`) linking to the site and latest posts.
+- 🙋 Custom domain (e.g. `johncaspers.dev`) with HTTPS enforced: waiting until Jack decides to buy one (then a CNAME file and `site.url`).
 
 ## Recurring
 
@@ -65,3 +62,5 @@ Nothing unblocked right now: launch (below) is waiting on Jack, and the Backlog 
 - 2026-12-11: Published post 1 (refreshed: prerendering, hydration, CI) and post 2 (sleep bug cut to a summary), both with an AI-assistance note; drafted post 3, the sleep-bug story; test that published posts only link to published posts (PR #24).
 - 2026-12-11: Published post 3, "A black screen after sleep: chasing an NVIDIA resume hang", and linked it from post 2's sleep-bug summary (PR #25).
 - 2026-12-11: AI-assistance note now comes from an `aiAssisted: true` front-matter flag (wording in `site.aiAssistedNote`), used on all three posts; test checks every post sets it (PR #26).
+- 2026-12-12: Launched: repo public, Pages deploying from CI, live at https://jackcaspers.github.io/. Checked live: every sitemap URL returns 200, feed/robots/llms.txt/resume/OG image load, unknown paths return the 404 page, Open Graph tags present.
+- 2026-12-12: Analytics: none for now (keeps the site cookie-free).

@@ -102,7 +102,7 @@ Drawn from my current resume (Drive: "John Caspers Resume Template").
 - [x] 404 page (PR #2)
 - [x] GitHub Actions CI and deploy workflow (PR #14)
 - [x] Check on a phone and in dark mode; run Lighthouse (all 100, PR #20)
-- [ ] Make the repo public, set Pages source to **GitHub Actions** → live
+- [x] Make the repo public, set Pages source to **GitHub Actions** → live (2026-12-12)
 - [ ] Add the site URL to my GitHub profile, LinkedIn and resume
 
 ### Phase 2: Blog
@@ -126,7 +126,7 @@ Drawn from my current resume (Drive: "John Caspers Resume Template").
 
 ### Phase 4: Polish (optional)
 - [ ] Custom domain (e.g. `johncaspers.dev`), with HTTPS enforced in Pages settings
-- [ ] Privacy-friendly analytics (e.g. GoatCounter), or none
+- [x] Privacy-friendly analytics (e.g. GoatCounter), or none (decided 2026-12-12: none for now)
 - [ ] Profile README (`jackcaspers/jackcaspers`) linking to the site and latest posts
 - [x] Prerender each route to static HTML at build time for better SEO and link previews (PR #9)
 - [x] `/llms.txt` (Markdown site summary for AI tools) generated at build time (PR #23)
