@@ -2,7 +2,6 @@
 title: Turning an old desktop into a Linux dev workstation
 summary: Kubuntu on a 2015-era PC with an NVIDIA card, one toolchain manager, private remote access, tested backups and a coding agent that works overnight.
 tags: [linux, tooling, homelab]
-draft: true
 ---
 
 I had a desktop from 2015 sitting mostly idle: a quad-core Skylake i5, 16 GB of RAM, a GTX 1070 and one SATA SSD. I turned it into the machine I actually develop on, reachable from my laptop and my phone. This post covers what I set up, what broke, and what I'd do the same way again.
@@ -15,20 +14,7 @@ The one piece of hardware that needed care was the GPU. NVIDIA's Pascal cards ar
 
 ## The bug: a black screen after sleep
 
-Sleep worked, but waking up left a black screen. The kernel log showed nothing useful, so I traced the resume path step by step. The NVIDIA resume hook (the script that writes `resume` to `/proc/driver/nvidia/suspend`) was hanging silently.
-
-The tempting fix was to turn off NVIDIA's suspend and resume services. That made waking up work, but the Wayland desktop came back corrupted: pixelation, trails and GPU errors in the log. Those services exist for a reason: they save video memory across sleep, which Wayland compositors depend on.
-
-The real fix was one line. Turning off the NVIDIA DRM framebuffer console:
-
-```bash
-# /etc/modprobe.d/zz-nvidia-drm-nofbdev.conf
-options nvidia_drm fbdev=0
-```
-
-followed by `sudo update-initramfs -u` and a reboot. Waking up has been clean since. The only side effect is that the text consoles (Ctrl+Alt+F3) now run on a basic framebuffer driver instead of the NVIDIA card, which I never use anyway.
-
-The lesson I keep relearning: when a "fix" trades one symptom for another, keep looking.
+Sleep worked, but waking up left a black screen. The NVIDIA driver's resume step was hanging, and the obvious fix (turning off NVIDIA's suspend services) only traded the black screen for a corrupted desktop. The real fix was one module option, `nvidia_drm fbdev=0`. That hunt gets its own post.
 
 ## One tool for language versions
 
@@ -78,3 +64,5 @@ It also watches its own usage and stops cleanly before hitting limits, pushing a
 - Make remote access private by default, and remember that Docker ignores your firewall.
 - Restore from backups on purpose, before you need to.
 - Write down how the machine is set up. These notes became this post.
+
+*This post was drafted with AI assistance and reviewed and edited by me.*

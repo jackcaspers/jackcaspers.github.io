@@ -111,12 +111,12 @@ Drawn from my current resume (Drive: "John Caspers Resume Template").
 - [x] Tag filtering, prev/next links (PR #6)
 - [x] RSS feed generated at build time, linked in the footer (PR #5)
 - [x] Code syntax highlighting (lowlight / highlight.js grammars), styled for light and dark (PR #8)
-- [ ] Finish and publish the first post (draft in PR #2)
+- [x] Finish and publish the first post (PR #24)
 - [ ] **First 3 post ideas** (short, 500–1,000 words):
   1. "Rebuilding my personal site with React": meta, easy, ships with the launch (draft written)
-  2. Setting up a Linux dev workstation (Kubuntu, Tailscale, backups, NVIDIA sleep fix): real problems I solved (draft written, PR #18)
-  3. A Go or Kafka topic from experience, e.g. designing a multi-stage pipeline (keep it general)
-- [ ] Later ideas: interview-prep learnings, agentic AI patterns (general, not employer-specific), small Go tips
+  2. Setting up a Linux dev workstation (Kubuntu, Tailscale, backups): real problems I solved (published, PR #24)
+  3. The NVIDIA black-screen-after-sleep bug, pulled out of post 2 (draft, PR #24)
+- [ ] Later ideas: a general Go or Kafka topic (e.g. designing a multi-stage pipeline), interview-prep learnings, agentic AI patterns (general, not employer-specific), small Go tips
 
 ### Phase 3: Projects showcase
 - [x] `src/data/projects.ts` drives the project cards (title, summary, stack, repo, demo); add screenshots later
