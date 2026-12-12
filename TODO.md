@@ -12,7 +12,7 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 
 ## Next up
 
-- Draft the profile README as `docs/profile-README.md`; Jack creates `jackcaspers/jackcaspers` and pastes it in. PR stays open for Jack's review.
+- Draft the profile README as `docs/profile-README.md`; Jack creates `jackcaspers/jackcaspers` and pastes it in. PR #29 is open for Jack's review; move it to Done when merged.
 - Draft the post on Jack's AI development setup (desktop, MacBook, phone; `draft: true`, `aiAssisted: true`). PR stays open for Jack's review; once published, link it from post 2's overnight-agent section.
 - 🙋 Add the site URL to the GitHub profile, LinkedIn and resume.
 

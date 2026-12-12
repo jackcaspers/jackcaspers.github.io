@@ -127,7 +127,7 @@ Drawn from my current resume (Drive: "John Caspers Resume Template").
 ### Phase 4: Polish (optional)
 - [ ] Custom domain (e.g. `johncaspers.dev`), with HTTPS enforced in Pages settings
 - [x] Privacy-friendly analytics (e.g. GoatCounter), or none (decided 2026-12-12: none for now)
-- [ ] Profile README (`jackcaspers/jackcaspers`) linking to the site and latest posts
+- [ ] Profile README (`jackcaspers/jackcaspers`) linking to the site and latest posts (draft: `docs/profile-README.md`)
 - [x] Prerender each route to static HTML at build time for better SEO and link previews (PR #9)
 - [x] `/llms.txt` (Markdown site summary for AI tools) generated at build time (PR #23)
 
