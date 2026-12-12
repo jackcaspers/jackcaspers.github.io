@@ -12,7 +12,6 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 
 ## Next up
 
-- Draft the profile README as `docs/profile-README.md`; Jack creates `jackcaspers/jackcaspers` and pastes it in. PR stays open for Jack's review.
 - Draft the post on Jack's AI development setup (desktop, MacBook, phone; `draft: true`, `aiAssisted: true`). PR stays open for Jack's review; once published, link it from post 2's overnight-agent section.
 - 🙋 Add the site URL to the GitHub profile, LinkedIn and resume.
 
@@ -64,3 +63,4 @@ Blog posts are on hold until Jack asks: draft only the post he requested.
 - 2026-12-11: AI-assistance note now comes from an `aiAssisted: true` front-matter flag (wording in `site.aiAssistedNote`), used on all three posts; test checks every post sets it (PR #26).
 - 2026-12-12: Launched: repo public, Pages deploying from CI, live at https://jackcaspers.github.io/. Checked live: every sitemap URL returns 200, feed/robots/llms.txt/resume/OG image load, unknown paths return the 404 page, Open Graph tags present.
 - 2026-12-12: Analytics: none for now (keeps the site cookie-free).
+- 2026-12-12: Profile README drafted as `docs/profile-README.md`, approved by Jack and live in the public `jackcaspers/jackcaspers` repo; auto-updating "Latest posts" declined for now (PR #29).
