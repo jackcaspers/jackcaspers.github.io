@@ -1,9 +1,9 @@
 ---
-title: "My AI development setup: a desktop that works, a laptop that tests, a phone that decides"
+title: How I build side projects now
 summary: How an always-on desktop running unattended coding sessions, a laptop and my phone changed the way I build side projects, and the rules that make it trustworthy.
 tags: [ai, tooling, workflow]
 aiAssisted: true
-draft: true
+draft: false
 ---
 
 Not long ago, working on a side project meant opening a laptop, finding where I left off and writing code for an evening. Now most of the code gets written while I'm doing something else, and my job is to decide what gets built and check that it's right. This post is about how that works day to day: the setup, the loop, the rules that make me trust it, and what it has changed.
