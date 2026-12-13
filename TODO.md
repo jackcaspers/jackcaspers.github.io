@@ -16,12 +16,14 @@ The running list of what to work on next. [`PLAN.md`](PLAN.md) explains the goal
 
 Blog posts are on hold until Jack asks: draft only the post he requested.
 
+Idle mode (Jack, 2026-12-12): apart from Dependabot PRs and fixes, sessions on this repo wait until Jack asks for a post or a feature.
+
 ## Backlog
 
 ### Blog (Phase 2)
 
 ### Projects (Phase 3)
-- Add Shared Table as a project card once it's far enough along to show.
+- Add Shared Table as a project card once it has a public link or screenshots (Jack, 2026-12-12: not yet).
 - Screenshots on project cards.
 
 ### Content
@@ -64,3 +66,4 @@ Blog posts are on hold until Jack asks: draft only the post he requested.
 - 2026-12-12: Analytics: none for now (keeps the site cookie-free).
 - 2026-12-12: Profile README drafted as `docs/profile-README.md`, approved by Jack and live in the public `jackcaspers/jackcaspers` repo; auto-updating "Latest posts" declined for now (PR #29).
 - 2026-12-12: Published post 4, "How I build side projects now" (Jack's AI development setup: desktop, MacBook, phone), and linked it from post 2's overnight-agent section (PR #30).
+- 2026-12-12: Decided with Jack: Shared Table stays off Projects for now; the repo idles apart from Dependabot PRs and fixes until he asks for a post or feature.
